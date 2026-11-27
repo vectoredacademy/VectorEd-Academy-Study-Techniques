@@ -239,6 +239,33 @@
             <textarea id="difficultSubjects" rows="2" placeholder="e.g. Calculus, Physics, Accounting" oninput="validateForm()" class="w-full px-3 py-2 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
           </div>
 
+
+          <!-- Marketing Attribution: Referral Source -->
+          <div>
+            <label for="referralSource" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1.5 ml-1">
+              How Did You Hear About Us? <span class="text-amber-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-bullhorn text-sm"></i>
+              </span>
+              <select id="referralSource" required onchange="validateForm()" class="w-full pl-10 pr-8 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition appearance-none">
+                <option value="" selected disabled>Select where you heard about us</option>
+                <option value="Facebook">Facebook</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Instagram">Instagram</option>
+                <option value="YouTube">YouTube</option>
+                <option value="X (Twitter)">X (Twitter)</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Google Search">Google Search</option>
+                <option value="Friend / Family Referral">Friend / Family Referral</option>
+                <option value="School / University">School / University</option>
+                <option value="Event / Webinar">Event / Webinar</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
           <div class="pt-2">
             <button type="submit" id="startQuizBtn" disabled class="w-full py-3.5 px-6 rounded-xl font-bold text-slate-950 text-sm sm:text-base amber-gradient-btn shadow-lg flex items-center justify-center space-x-2">
               <span id="startBtnText">Start Diagnostic Quiz 🚀</span>
@@ -848,6 +875,7 @@
       const university = document.getElementById('university').value.trim();
       const yearLevel = document.getElementById('yearLevel').value;
       const difficultSubjects = document.getElementById('difficultSubjects').value.trim();
+      const referralSource = document.getElementById('referralSource').value;
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const isEmailValid = emailRegex.test(email);
@@ -867,12 +895,12 @@
         phoneError.classList.add('hidden');
       }
 
-      const isValid = fullName !== '' && isEmailValid && isPhoneValid && university !== '' && yearLevel !== '' && difficultSubjects !== '';
+      const isValid = fullName !== '' && isEmailValid && isPhoneValid && university !== '' && yearLevel !== '' && difficultSubjects !== '' && referralSource !== '';
       const startBtn = document.getElementById('startQuizBtn');
       startBtn.disabled = !isValid;
 
       if (isValid) {
-        leadDetails = { fullName, email, phone, university, yearLevel, difficultSubjects };
+        leadDetails = { fullName, email, phone, university, yearLevel, difficultSubjects, referralSource };
       }
     }
 
@@ -946,7 +974,8 @@
         phone: document.getElementById('phone').value.trim(),
         university: document.getElementById('university').value.trim(),
         yearLevel: document.getElementById('yearLevel').value,
-        difficultSubjects: document.getElementById('difficultSubjects').value.trim()
+        difficultSubjects: document.getElementById('difficultSubjects').value.trim(),
+        referralSource: document.getElementById('referralSource').value
       };
 
       setTimeout(() => {
@@ -1114,6 +1143,9 @@
         university: leadDetails.university,
         yearLevel: leadDetails.yearLevel,
         subjects: leadDetails.difficultSubjects,
+        referralSource: leadDetails.referralSource || '',
+        action: 'captureLead',
+        source: 'STUDY_TECHNIQUES',
         archetype: calculatedArchetypeKey && archetypeData[calculatedArchetypeKey] ? archetypeData[calculatedArchetypeKey].title.EN : 'Completed Diagnostic'
       };
 
@@ -1126,6 +1158,9 @@
         formParams.append("yearLevel", payload.yearLevel || "");
         formParams.append("subjects", payload.subjects || "");
         formParams.append("archetype", payload.archetype || "");
+        formParams.append("action", payload.action);
+        formParams.append("source", payload.source);
+        formParams.append("referralSource", payload.referralSource || "");
 
         await fetch(WEB_APP_URL, {
           method: "POST",
