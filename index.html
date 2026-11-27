@@ -19,12 +19,12 @@
       theme: {
         extend: {
           colors: {
-            brandNavy: '#1C2D4A',
+            brandNavy: '#0B192C',
             brandDarkCard: '#1E293B',
             brandGold: '#F5A623',
             brandGoldHover: '#D98E19',
             brandLightCard: '#EBF3FE',
-            brandGray: '#EAEAEA'
+            brandSoftWhite: '#FCFAF2'
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -42,7 +42,6 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
-      overscroll-behavior-y: none;
     }
     b, strong {
       font-weight: 800 !important;
@@ -67,8 +66,26 @@
       transform: none;
       box-shadow: none;
     }
+    .fb-blue-btn {
+      background: linear-gradient(135deg, #1877F2 0%, #0d65d9 100%);
+      color: #FFFFFF;
+      transition: all 0.2s ease-in-out;
+    }
+    .fb-blue-btn:hover {
+      background: linear-gradient(135deg, #166fe5 0%, #0a54b8 100%);
+      box-shadow: 0 4px 15px rgba(24, 119, 242, 0.4);
+    }
+    .emerald-btn {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      transition: all 0.2s ease-in-out;
+    }
+    .emerald-btn:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
     .card-glass {
-      background: rgba(30, 41, 59, 0.94);
+      background: rgba(30, 41, 59, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
@@ -88,54 +105,33 @@
     .formatted-content {
       white-space: pre-line;
     }
-    .modal-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .modal-scroll::-webkit-scrollbar-track {
-      background: #0B192C;
-    }
-    .modal-scroll::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 3px;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-navy-900">
 
   <!-- ================= HEADER SECTION ================= -->
-  <header class="w-full bg-[#1C2D4A] border-b border-slate-700/80 sticky top-0 z-50 px-3 sm:px-4 py-2.5 shadow-md">
+  <header class="w-full bg-[#0B192C] border-b border-slate-800 sticky top-0 z-50 px-3 sm:px-4 py-3 shadow-md">
     <div class="max-w-xl mx-auto flex items-center justify-between">
-      <!-- Official Logo and Title -->
+      <!-- Logo and Title -->
       <div class="flex items-center space-x-2.5 sm:space-x-3">
-        <img 
-          src="https://i.postimg.cc/VvNL4ZD6/d6f51f2e-a815-41f2-80d3-42517d8d345b.jpg" 
-          alt="VectorEd Academy Official Logo" 
-          class="h-9 sm:h-10 w-auto object-contain rounded-md shadow-sm border border-slate-700"
-          loading="eager"
-        >
+        <img src="https://iili.io/ndL8PQj.png" alt="VectorEd Academy Logo" class="h-8 sm:h-9 w-auto object-contain">
         <div>
           <div class="font-display text-base sm:text-lg font-bold tracking-tight text-white leading-none">
             Vector<span class="text-amber-500">Ed</span> Academy
           </div>
           <div class="text-[10px] text-emerald-400 font-medium flex items-center space-x-1 mt-0.5">
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="headerCloudStatus">☁️ Study Protocol Active</span>
+            <span id="headerCloudStatus">☁️ Cloud Sync: Active</span>
           </div>
         </div>
       </div>
 
-      <!-- Action Buttons: Admin Entry & Language Toggle -->
-      <div class="flex items-center space-x-2">
-        <button 
-          id="adminEntryBtn" 
-          onclick="openAdminModal()" 
-          class="px-2.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-amber-500 text-xs text-slate-300 hover:text-amber-400 transition-colors flex items-center space-x-1.5"
-          title="Administrative Portal"
-        >
-          <i class="fa-solid fa-lock text-[11px]"></i>
-          <span class="hidden sm:inline font-medium">Admin</span>
+      <!-- Action Buttons: Admin & Language Toggle -->
+      <div class="flex items-center space-x-1.5 sm:space-x-2">
+        <button onclick="openAdminModal()" class="flex items-center space-x-1 bg-slate-800/90 border border-slate-700 hover:border-amber-500/80 px-2.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 transition-colors">
+          <i class="fa-solid fa-lock text-amber-500 text-[11px]"></i>
+          <span class="hidden sm:inline">Admin</span>
         </button>
-
         <button id="langToggleBtn" onclick="toggleLanguage()" class="flex items-center space-x-1.5 bg-slate-800 border border-slate-700 hover:border-amber-500 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200 transition-colors">
           <i class="fa-solid fa-globe text-amber-500"></i>
           <span id="langToggleText">EN | Taglish</span>
@@ -149,13 +145,13 @@
     <div class="w-full max-w-md sm:max-w-xl mx-auto">
 
       <!-- SCREEN 1: LEAD CAPTURE FORM -->
-      <div id="screen1" class="card-glass rounded-2xl p-4 sm:p-7 shadow-2xl">
+      <div id="screen1" class="card-glass rounded-2xl p-4 sm:p-8 shadow-2xl">
         <div class="text-center mb-5">
           <span class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-2">
-            <i class="fa-solid fa-brain mr-1"></i> Study Technique Diagnostic
+            <i class="fa-solid fa-graduation-cap mr-1"></i> Student Diagnostic Tool
           </span>
           <h1 id="screen1Title" class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Ultimate Study Protocol Diagnostic
+            Ultimate Study Technique Diagnostic
           </h1>
           <p id="screen1Subtitle" class="text-slate-300 text-xs sm:text-sm mt-1.5">
             Identify your core learning bottlenecks and unlock the exact study methods tailored to your academic needs.
@@ -163,7 +159,6 @@
         </div>
 
         <form id="leadForm" class="space-y-3.5" onsubmit="handleFormSubmit(event)">
-          <!-- Full Name -->
           <div>
             <label for="fullName" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
               Full Name <span class="text-amber-500">*</span>
@@ -176,7 +171,6 @@
             </div>
           </div>
 
-          <!-- Email Address -->
           <div>
             <label for="email" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
               Email Address <span class="text-amber-500">*</span>
@@ -190,10 +184,9 @@
             <p id="emailError" class="text-[11px] text-rose-400 mt-1 hidden">Please enter a valid email address.</p>
           </div>
 
-          <!-- Cellphone Number -->
           <div>
             <label for="phone" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-              Cellphone Number <span class="text-slate-400 font-normal">(09XXXXXXXXX - 11 digits)</span>
+              Cellphone Number <span class="text-amber-500">* (09XXXXXXXXX - 11 digits)</span>
             </label>
             <div class="relative">
               <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
@@ -204,23 +197,10 @@
             <p id="phoneError" class="text-[11px] text-rose-400 mt-1 hidden">Must start with 09 and be exactly 11 digits.</p>
           </div>
 
-          <!-- Grid: Academic Program & University -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="program" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                Degree / Program
-              </label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                  <i class="fa-solid fa-book-bookmark"></i>
-                </span>
-                <input type="text" id="program" placeholder="e.g. Electrical Eng., Accountancy" oninput="validateForm()" class="w-full pl-9 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
-              </div>
-            </div>
-
-            <div>
               <label for="university" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                University / College
+                University / College <span class="text-amber-500">*</span>
               </label>
               <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
@@ -229,52 +209,36 @@
                 <input type="text" id="university" placeholder="e.g. DLSU, Mapua, UST" oninput="validateForm()" class="w-full pl-9 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
               </div>
             </div>
-          </div>
 
-          <!-- Year Level -->
-          <div>
-            <label for="yearLevel" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-              Year Level
-            </label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="fa-solid fa-layer-group"></i>
-              </span>
-              <select id="yearLevel" onchange="validateForm()" class="w-full pl-9 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition appearance-none">
-                <option value="" selected>Select Year Level (Optional)</option>
-                <option value="Freshman">Freshman (1st Year)</option>
-                <option value="Sophomore">Sophomore (2nd Year)</option>
-                <option value="Junior">Junior (3rd Year)</option>
-                <option value="Senior">Senior (4th Year+)</option>
-                <option value="Reviewee">Board Reviewee</option>
-              </select>
-              <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
-                <i class="fa-solid fa-chevron-down text-xs"></i>
-              </span>
+            <div>
+              <label for="yearLevel" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                Year Level <span class="text-amber-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                  <i class="fa-solid fa-layer-group"></i>
+                </span>
+                <select id="yearLevel" onchange="validateForm()" class="w-full pl-9 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition appearance-none">
+                  <option value="" disabled selected>Select Year</option>
+                  <option value="Freshman">Freshman (1st Year)</option>
+                  <option value="Sophomore">Sophomore (2nd Year)</option>
+                  <option value="Junior">Junior (3rd Year)</option>
+                  <option value="Senior">Senior (4th Year+)</option>
+                </select>
+                <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </span>
+              </div>
             </div>
           </div>
 
-          <!-- Difficult Subjects -->
           <div>
             <label for="difficultSubjects" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-              Difficult Subjects for You
+              Difficult Subjects for You <span class="text-amber-500">*</span>
             </label>
-            <textarea id="difficultSubjects" rows="2" placeholder="e.g. Calculus, Physics, Statics, Fluid Mechanics" class="w-full px-3 py-2 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
+            <textarea id="difficultSubjects" rows="2" placeholder="e.g. Calculus, Physics, Accounting" oninput="validateForm()" class="w-full px-3 py-2 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
           </div>
 
-          <!-- Privacy Disclosure & Optional Research Consent -->
-          <div class="p-3 bg-slate-950/70 border border-slate-800 rounded-xl space-y-2 text-[11px] text-slate-400 leading-relaxed">
-            <p>
-              <i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i>
-              <strong>Privacy Notice:</strong> We use your contact details to provide study recommendations, offer learning support, and respond to inquiries. Your data is protected under our strict privacy policies.
-            </p>
-            <label class="flex items-start space-x-2 pt-1 cursor-pointer select-none text-slate-300">
-              <input type="checkbox" id="researchOptIn" class="mt-0.5 w-4 h-4 rounded border-slate-700 text-amber-500 focus:ring-amber-500 bg-slate-900">
-              <span>(Optional) I agree to allow VectorEd Academy to use anonymized study technique responses for aggregated academic research.</span>
-            </label>
-          </div>
-
-          <!-- Submit CTA -->
           <div class="pt-2">
             <button type="submit" id="startQuizBtn" disabled class="w-full py-3.5 px-6 rounded-xl font-bold text-slate-950 text-sm sm:text-base amber-gradient-btn shadow-lg flex items-center justify-center space-x-2">
               <span id="startBtnText">Start Diagnostic Quiz 🚀</span>
@@ -308,7 +272,9 @@
           </h3>
         </div>
 
-        <div id="optionsContainer" class="space-y-2.5 mb-6"></div>
+        <div id="optionsContainer" class="space-y-2.5 mb-6">
+          <!-- Dynamic Options rendered via JS -->
+        </div>
 
         <div class="flex items-center justify-between pt-3 border-t border-slate-800">
           <button id="prevBtn" onclick="prevQuestion()" class="px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-semibold hover:bg-slate-700 transition disabled:opacity-30 disabled:cursor-not-allowed">
@@ -322,8 +288,8 @@
         </div>
       </div>
 
-      <!-- SCREEN 3: 2-COLUMN RESULT & CTA HIERARCHY -->
-      <div id="screen3" class="card-glass rounded-2xl p-4 sm:p-7 shadow-2xl hidden">
+      <!-- SCREEN 3: 2-COLUMN RESULT & CTA SECTION -->
+      <div id="screen3" class="card-glass rounded-2xl p-4 sm:p-8 shadow-2xl hidden">
         
         <div class="text-center mb-5">
           <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-2">
@@ -332,16 +298,12 @@
           <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
             Your Diagnostic Archetype Profile
           </h2>
-
-          <!-- Cloud Sync Notice -->
-          <div id="cloudSyncStatusBanner" class="mt-2 text-xs py-1.5 px-3 rounded-lg bg-slate-900 border border-slate-700 inline-flex items-center gap-2 text-slate-300">
-            <i class="fa-solid fa-spinner fa-spin text-amber-400"></i>
-            <span>Archiving study protocol in VectorEd Cloud...</span>
-          </div>
         </div>
 
-        <!-- 2-COLUMN ARCHETYPE LAYOUT -->
+        <!-- NEW 2-COLUMN ARCHETYPE LAYOUT -->
         <div class="bg-slate-900/90 border border-slate-700 rounded-xl overflow-hidden mb-5 shadow-inner">
+          
+          <!-- Top Section: Emoji, Badge, Title, Summary -->
           <div class="p-4 sm:p-5 text-center border-b border-slate-800">
             <div id="archetypeEmoji" class="text-5xl sm:text-6xl mb-3 filter drop-shadow inline-block">🧽</div>
             <div>
@@ -357,6 +319,7 @@
             </div>
           </div>
 
+          <!-- Bottom Section: The 2-Column Grid for Study Techniques -->
           <div class="p-4 sm:p-5 bg-amber-500/5">
             <h4 class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center justify-center mb-4 text-center">
               <i class="fa-solid fa-layer-group mr-1.5"></i> Your Recommended Study Protocol
@@ -365,67 +328,64 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <!-- Technique Column 1 -->
               <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 flex flex-col items-center text-center shadow-lg transition hover:border-amber-500/50">
-                <div class="w-12 h-12 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-2.5">
-                  <i class="fa-solid fa-chart-pie"></i>
-                </div>
-                <h5 id="tech1Title" class="font-bold text-white text-sm mb-1.5">Technique 1 Title</h5>
+                <img src="https://placehold.co/150x150/1E293B/F5A623?text=Method+1" alt="Technique 1" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg mb-3 shadow-md border border-slate-600">
+                <h5 id="tech1Title" class="font-bold text-white text-sm mb-2">Technique 1 Title</h5>
                 <p id="tech1Desc" class="text-xs text-slate-300 leading-relaxed formatted-content">Technique 1 description goes here.</p>
               </div>
 
               <!-- Technique Column 2 -->
               <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 flex flex-col items-center text-center shadow-lg transition hover:border-amber-500/50">
-                <div class="w-12 h-12 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-2.5">
-                  <i class="fa-solid fa-stopwatch-20"></i>
-                </div>
-                <h5 id="tech2Title" class="font-bold text-white text-sm mb-1.5">Technique 2 Title</h5>
+                <img src="https://placehold.co/150x150/1E293B/F5A623?text=Method+2" alt="Technique 2" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg mb-3 shadow-md border border-slate-600">
+                <h5 id="tech2Title" class="font-bold text-white text-sm mb-2">Technique 2 Title</h5>
                 <p id="tech2Desc" class="text-xs text-slate-300 leading-relaxed formatted-content">Technique 2 description goes here.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ================= STAGE 2: MANDATORY CTA HIERARCHY ================= -->
-        <div class="space-y-3 pt-2 pb-3">
-          <div class="text-center">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended Next Steps for You</span>
-          </div>
-
-          <!-- PRIMARY CTA: Smart Program Matcher -->
-          <a 
-            href="https://smart-package-matcher.netlify.app/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="w-full py-4 px-5 rounded-xl font-extrabold text-sm sm:text-base text-slate-950 amber-gradient-btn shadow-xl flex items-center justify-center space-x-2.5 transform transition hover:scale-[1.01]"
-          >
-            <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
-            <span>Find Your Ideal Tutoring Program</span>
-            <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
-          </a>
-
-          <!-- SECONDARY CTA: Free 20-Minute Trial Class -->
-          <a 
-            href="https://vectored-academy.netlify.app/#book-trial" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 shadow-md flex items-center justify-center space-x-2 transition"
-          >
-            <i class="fa-solid fa-calendar-check text-amber-400"></i>
-            <span>Claim Your Free 20-Minute Trial Class</span>
-          </a>
-
-          <!-- TERTIARY CTA: Follow VectorEd Academy -->
-          <a 
-            href="https://www.facebook.com/VectorEd.Academy" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="w-full py-2.5 px-4 rounded-xl font-medium text-xs text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800 flex items-center justify-center space-x-2 transition"
-          >
-            <i class="fa-brands fa-facebook text-slate-400"></i>
-            <span>Follow VectorEd Academy</span>
+        <!-- Dynamic FB CONNECT CTA -->
+        <div class="mb-5">
+          <a id="fbConnectBtn" href="https://www.facebook.com/johnres.hipe.58/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm fb-blue-btn shadow-lg flex items-center justify-center space-x-2 text-center">
+            <i class="fa-brands fa-facebook-f text-base"></i>
+            <span id="fbConnectText">Connect with Engr. Johnres Hipe on FB for your diagnostic breakdown</span>
           </a>
         </div>
 
-        <!-- Retake Diagnostic Link -->
+        <!-- DYNAMIC HIGH YIELD ENERGY MASTERPACK & CURIOSITY TEASER CARD -->
+        <div id="masterpackContainer" class="bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-amber-500/60 rounded-xl p-4 sm:p-5 shadow-xl text-center space-y-3 mb-4">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-500/20 text-amber-400">
+            <i class="fa-solid fa-bolt text-lg"></i>
+          </div>
+          <h3 id="masterpackTitle" class="text-base sm:text-lg font-extrabold text-white font-display">
+            High Yield Energy MasterPack 🚀
+          </h3>
+          <div id="masterpackInstruction" class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-sm mx-auto formatted-content">
+            To claim your free VectorEd formula vaults, prerequisite cheat sheets, and board strategy materials, <strong class="text-amber-400">Message Our FB Page</strong> and type <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono font-bold">"DIAGNOSTICS"</span>.
+          </div>
+
+          <!-- CURIOSITY HOOK / SPECIAL OPPORTUNITY TEASER -->
+          <div id="teaserBox" class="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-left text-xs text-amber-200 flex items-start space-x-2">
+            <i class="fa-solid fa-gift text-amber-400 text-base mt-0.5 flex-shrink-0"></i>
+            <div>
+              <strong id="teaserTitle" class="text-amber-300 block font-semibold mb-0.5">🎁 Exclusive Student Opportunity Inside:</strong>
+              <span id="teaserText" class="formatted-content">We have a special, limited-time 1-on-1 academic mentorship opportunity waiting for event attendees! Message our FB page now so we can share this special privilege with you.</span>
+            </div>
+          </div>
+
+          <!-- Toast Notification for Copy Action -->
+          <div id="copyToast" class="hidden bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-xs py-2 px-3 rounded-lg font-semibold animate-pulse">
+            <i class="fa-solid fa-check-circle mr-1"></i> Code copied! Opening FB Page...
+          </div>
+
+          <div class="pt-1">
+            <a id="actionBtn" href="https://www.facebook.com/share/1NnxduVw9U/" target="_blank" rel="noopener noreferrer" onclick="copyAndOpenFB(event)" class="w-full py-3 px-5 rounded-xl font-extrabold text-xs sm:text-sm amber-gradient-btn shadow flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span id="actionBtnText">Copy "DIAGNOSTICS" & Message Our Page</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Restart Diagnostic Link -->
         <div class="text-center pt-2">
           <button id="retakeBtn" onclick="resetDiagnostic()" class="text-xs text-slate-400 hover:text-amber-400 underline transition">
             <i class="fa-solid fa-rotate-left mr-1"></i> Retake Diagnostic Test
@@ -437,332 +397,183 @@
     </div>
   </main>
 
-  <!-- ================= SHARED ADMIN MODE MODAL ================= -->
-  <div id="adminModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
-    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-200">
-      
-      <!-- Modal Header -->
-      <div class="px-5 py-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
-        <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <i class="fa-solid fa-sliders text-sm"></i>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-white text-base leading-tight">VectorEd Admin Workspace</h3>
-            <p class="text-[11px] text-slate-400">Centralized CMS Category & Item Management</p>
-          </div>
+  <!-- ================= ADMIN MODAL ================= -->
+  <div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 hidden">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-sliders text-amber-500"></i>
+          <h3 class="font-display font-bold text-white text-base">VectorEd Admin Portal</h3>
         </div>
-        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-1 text-lg transition">
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-lg px-2">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- VIEW 1: AUTHENTICATION SCREEN -->
-      <div id="adminAuthView" class="p-6 max-w-md mx-auto w-full my-auto space-y-5">
-        <div class="text-center space-y-1.5">
-          <div class="inline-flex w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 items-center justify-center text-xl mb-1">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <h4 class="font-bold text-white text-lg">Administrator Verification</h4>
-          <p class="text-xs text-slate-400">Authenticate using central administrator credentials to manage CMS resources.</p>
-        </div>
-
-        <div id="adminLoginAlert" class="hidden p-3 rounded-xl text-xs border"></div>
-
-        <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Username</label>
-            <input type="text" id="adminUsername" value="admin" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Password</label>
-            <input type="password" id="adminPassword" placeholder="Enter administrator password" required class="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
-          </div>
-          <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3 rounded-xl font-bold text-slate-950 amber-gradient-btn shadow-lg text-sm transition">
-            Authenticate & Open Workspace
-          </button>
-        </form>
-      </div>
-
-      <!-- VIEW 2: AUTHENTICATED WORKSPACE -->
-      <div id="adminWorkspaceView" class="hidden flex-1 flex flex-col overflow-hidden">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200">
         
-        <!-- Workspace Controls Bar -->
-        <div class="px-5 py-3 border-b border-slate-800/80 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
-          <!-- Library Selector & Navigation Tabs -->
-          <div class="flex items-center space-x-3">
+        <!-- View 1: Admin Login View -->
+        <div id="adminLoginView" class="space-y-4">
+          <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-3">
+            <h4 class="font-bold text-white text-sm">Administrator Authentication</h4>
+            <p class="text-slate-400 text-xs">Enter your administrator password to edit real-time questions, options, archetypes, CTAs, and layout settings.</p>
             <div>
-              <label class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Library Scope:</label>
-              <select id="adminLibraryScope" onchange="switchAdminLibrary(this.value)" class="bg-slate-900 border border-amber-500/40 text-amber-300 font-bold text-xs rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-400">
-                <option value="SIMULATION">Interactive Simulations</option>
-                <option value="LEARNING_RESOURCE">Learning Materials</option>
-              </select>
+              <label class="block text-[11px] text-slate-400 uppercase font-semibold mb-1">Admin Username</label>
+              <input type="text" id="sharedAdminUsername" value="admin" autocomplete="username" class="w-full mb-3 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white text-xs focus:outline-none focus:border-amber-500">
+              <label class="block text-[11px] text-slate-400 uppercase font-semibold mb-1">Admin Password</label>
+              <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white text-xs focus:outline-none focus:border-amber-500">
             </div>
-
-            <!-- Tab Switcher -->
-            <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-semibold mt-3 sm:mt-0">
-              <button id="tabCategoriesBtn" onclick="switchAdminTab('categories')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition">Categories</button>
-              <button id="tabItemsBtn" onclick="switchAdminTab('items')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Resource Items</button>
-            </div>
-          </div>
-
-          <!-- Session Info & Actions -->
-          <div class="flex items-center space-x-2">
-            <button onclick="loadAdminCmsData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center space-x-1" title="Reload from Sheets">
-              <i class="fa-solid fa-arrows-rotate"></i>
-              <span class="hidden sm:inline">Refresh</span>
-            </button>
-            <button onclick="handleAdminLogout()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold transition flex items-center space-x-1">
-              <i class="fa-solid fa-right-from-bracket"></i>
-              <span>Logout</span>
+            <p id="adminAuthError" class="text-xs text-rose-400 hidden">Incorrect password. Please try again.</p>
+            <button onclick="authenticateAdmin()" class="w-full py-2.5 rounded-lg amber-gradient-btn text-slate-950 font-bold">
+              Authenticate & Access
             </button>
           </div>
         </div>
 
-        <!-- Global Alert Status Bar -->
-        <div id="adminWorkspaceAlert" class="hidden px-5 py-2 text-xs border-b"></div>
+        <!-- View 2: Admin Dashboard (Content Editor & Settings) -->
+        <div id="adminDashboardView" class="hidden space-y-6">
+          <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-amber-400 text-xs sm:text-sm flex items-center">
+                <i class="fa-solid fa-cloud-check mr-1.5 text-emerald-400"></i> Cloud Database Connection
+              </h4>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">Google Sheets Active</span>
+            </div>
+            <p class="text-slate-400 text-xs">Test sending a sample ping lead to verify Google Sheets Web App connectivity in real-time.</p>
+            <div class="pt-1 flex items-center space-x-2">
+              <button onclick="testCloudConnection()" class="py-2 px-4 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white font-bold text-xs transition flex items-center">
+                <i class="fa-solid fa-paper-plane mr-1.5 text-amber-400"></i> Send Test Entry to GSheets
+              </button>
+              <span id="adminTestStatus" class="text-xs font-mono text-slate-400 hidden"></span>
+            </div>
+          </div>
 
-        <!-- Content Area -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-5 modal-scroll space-y-4">
-          
-          <!-- TAB A: CATEGORIES MANAGEMENT -->
-          <div id="adminTabCategories" class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h4 class="font-bold text-white text-sm">Taxonomy & Category Hierarchy</h4>
-                <p class="text-xs text-slate-400">Organize parent categories and subcategories for the active library.</p>
-              </div>
-              <button onclick="openCategoryFormModal()" class="px-3 py-1.5 rounded-lg amber-gradient-btn text-slate-950 font-bold text-xs shadow flex items-center space-x-1.5">
-                <i class="fa-solid fa-plus"></i>
-                <span>Add Category</span>
+          <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-3">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <h4 class="font-bold text-amber-400 text-xs sm:text-sm">🔐 Administrator Security Settings</h4>
+              <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono">Status: Authenticated</span>
+            </div>
+            <div id="secQuestionStep" class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-300">
+                Security Question: <span class="text-amber-400">When was VectorEd Academy Founded?</span>
+              </label>
+              <input type="text" id="secQuestionAnswer" placeholder="Enter answer..." class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white text-xs focus:outline-none focus:border-amber-500">
+              <p id="secQuestionError" class="text-[11px] text-rose-400 hidden">Incorrect answer. Please try again.</p>
+              <button onclick="verifySecurityQuestion()" class="py-2 px-4 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 transition">
+                Verify Answer to Change Password
+              </button>
+            </div>
+            <div id="changePwStep" class="hidden space-y-2 pt-2 border-t border-slate-700/60">
+              <label class="block text-xs font-semibold text-slate-300">New Admin Password</label>
+              <input type="password" id="newAdminPassword" placeholder="Enter new admin password" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white text-xs focus:outline-none focus:border-amber-500">
+              <p id="pwChangeSuccess" class="text-[11px] text-emerald-400 hidden">Password updated successfully!</p>
+              <button onclick="saveNewPassword()" class="py-2 px-4 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition">
+                Save & Update Password
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-time Diagnostic Content Editor -->
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-white text-sm">📝 Edit Live Diagnostic Questions & Options</h4>
+              <button onclick="resetContentToDefault()" class="text-xs text-rose-400 hover:underline">
+                Reset All Content to Default
               </button>
             </div>
 
-            <div id="adminCategoriesList" class="space-y-2.5">
-              <!-- Rendered via JS -->
+            <div id="adminQuestionsEditor" class="space-y-4">
+              <!-- Rendered dynamically in JS -->
             </div>
-          </div>
 
-          <!-- TAB B: ITEMS MANAGEMENT -->
-          <div id="adminTabItems" class="hidden space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h4 class="font-bold text-white text-sm">Library Resource Inventory</h4>
-                <p class="text-xs text-slate-400">Manage tool titles, access modes, URLs, and academic metadata.</p>
-              </div>
-              <div class="flex items-center space-x-2">
-                <button onclick="openItemFormModal()" class="px-3 py-1.5 rounded-lg amber-gradient-btn text-slate-950 font-bold text-xs shadow flex items-center space-x-1.5">
-                  <i class="fa-solid fa-plus"></i>
-                  <span>Add New Item</span>
-                </button>
+            <!-- Archetype Details Live Editor -->
+            <div class="pt-4 border-t border-slate-700/80 space-y-4">
+              <h4 class="font-bold text-amber-400 text-xs sm:text-sm">🏆 Edit Archetype Summaries & Techniques</h4>
+              <div id="adminArchetypeEditor" class="space-y-4">
+                <!-- Rendered dynamically in JS -->
               </div>
             </div>
 
-            <!-- Filters Bar -->
-            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap gap-2.5 items-center justify-between">
-              <div class="flex-1 min-w-[200px]">
-                <input type="text" id="adminItemSearchInput" oninput="filterAdminItems()" placeholder="Search items by title or code..." class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <!-- CUSTOMIZABLE RESULT SCREEN CTAS -->
+            <div class="pt-4 border-t border-slate-700/80 space-y-4">
+              <h4 class="font-bold text-amber-400 text-xs sm:text-sm">📢 Edit Result Screen CTAs & Content</h4>
+              
+              <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                <div class="font-bold text-xs text-slate-300 flex items-center justify-between">
+                  <span>Connect Button (FB Engr. Johnres)</span>
+                  <span class="text-[10px] text-amber-400 font-mono">Top CTA</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Button Label Text</label>
+                  <input type="text" id="admin_fb_connect_text" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Target Facebook URL</label>
+                  <input type="text" id="admin_fb_connect_url" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                </div>
               </div>
-              <div class="flex items-center space-x-2">
-                <select id="adminItemCategoryFilter" onchange="filterAdminItems()" class="bg-slate-900 border border-slate-700 text-xs text-slate-300 rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-500">
-                  <option value="ALL">All Categories</option>
-                </select>
-                <select id="adminItemStatusFilter" onchange="filterAdminItems()" class="bg-slate-900 border border-slate-700 text-xs text-slate-300 rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-500">
-                  <option value="ALL">All Statuses</option>
-                  <option value="ACTIVE">Active</option>
-                  <option value="DRAFT">Draft</option>
-                  <option value="ARCHIVED">Archived</option>
-                </select>
+
+              <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                <div class="font-bold text-xs text-slate-300 flex items-center justify-between">
+                  <span>High Yield MasterPack Box</span>
+                  <span class="text-[10px] text-amber-400 font-mono">Main Reward Card</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">MasterPack Title</label>
+                  <input type="text" id="admin_masterpack_title" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Instruction Text (Copy code instructions)</label>
+                  <textarea id="admin_masterpack_instruction" rows="2" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Teaser Box Title</label>
+                    <input type="text" id="admin_teaser_title" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Teaser Description</label>
+                    <textarea id="admin_teaser_text" rows="2" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                <div class="font-bold text-xs text-slate-300 flex items-center justify-between">
+                  <span>Primary Message & Copy CTA Button</span>
+                  <span class="text-[10px] text-amber-400 font-mono">FB Page Action</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Action Button Label Text</label>
+                  <input type="text" id="admin_action_btn_text" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Target FB Page Share URL</label>
+                  <input type="text" id="admin_action_btn_url" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Retake Quiz Button Label</label>
+                  <input type="text" id="admin_retake_btn_text" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+                </div>
               </div>
             </div>
 
-            <div id="adminItemsList" class="space-y-2.5">
-              <!-- Rendered via JS -->
+            <div class="pt-3 flex flex-col sm:flex-row justify-between items-center gap-2 border-t border-slate-800">
+              <span id="adminSaveStatus" class="text-xs font-mono text-amber-400 hidden"></span>
+              <button onclick="saveAdminContentChanges()" class="w-full sm:w-auto px-5 py-2.5 rounded-lg amber-gradient-btn text-slate-950 font-bold text-xs shadow">
+                Save All Content Changes Live 🚀
+              </button>
             </div>
           </div>
 
         </div>
 
       </div>
-
-    </div>
-  </div>
-
-  <!-- ================= CATEGORY ADD/EDIT MODAL ================= -->
-  <div id="categoryFormModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 hidden">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h4 id="categoryModalTitle" class="font-bold text-white text-sm">Add Category</h4>
-        <button onclick="closeCategoryFormModal()" class="text-slate-400 hover:text-white p-1">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="categoryForm" onsubmit="handleCategorySave(event)" class="space-y-3 text-xs">
-        <input type="hidden" id="catFormId">
-        
-        <div>
-          <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Category Name <span class="text-amber-500">*</span></label>
-          <input type="text" id="catFormName" required maxlength="150" placeholder="e.g. Mathematics & Calculus" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Parent Category</label>
-            <select id="catFormParentId" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <option value="">None (Top-Level)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Icon (FontAwesome)</label>
-            <input type="text" id="catFormIcon" placeholder="fa-calculator" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Sort Order</label>
-            <input type="number" id="catFormSortOrder" min="0" value="0" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Activity State</label>
-            <select id="catFormIsActive" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <option value="true">Active</option>
-              <option value="false">Inactive / Hidden</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Description</label>
-          <textarea id="catFormDesc" rows="2" maxlength="1000" placeholder="Summary of this category..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500 resize-none"></textarea>
-        </div>
-
-        <div class="flex justify-end space-x-2 pt-2 border-t border-slate-800">
-          <button type="button" onclick="closeCategoryFormModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">Cancel</button>
-          <button type="submit" id="catFormSubmitBtn" class="px-5 py-2 rounded-lg amber-gradient-btn text-slate-950 font-bold transition">Save Category</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= ITEM ADD/EDIT MODAL ================= -->
-  <div id="itemFormModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 hidden">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h4 id="itemModalTitle" class="font-bold text-white text-sm">Add Resource Item</h4>
-        <button onclick="closeItemFormModal()" class="text-slate-400 hover:text-white p-1">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="itemForm" onsubmit="handleItemSave(event)" class="space-y-3 text-xs overflow-y-auto modal-scroll pr-1 flex-1">
-        <input type="hidden" id="itemFormId">
-        
-        <div>
-          <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Title <span class="text-amber-500">*</span></label>
-          <input type="text" id="itemFormTitle" required maxlength="150" placeholder="e.g. Finite Element Beam Deflection Visualizer" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Category <span class="text-amber-500">*</span></label>
-            <select id="itemFormCategory" required class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <!-- Populated via JS -->
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Subcategory (Optional)</label>
-            <select id="itemFormSubcategory" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <option value="">None</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Resource URL (Direct Link / Local HTML) <span class="text-amber-500">*</span></label>
-          <input type="text" id="itemFormUrl" required placeholder="https://example.com/app or calculus.html" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Access Mode <span class="text-amber-500">*</span></label>
-            <select id="itemFormAccessMode" required class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <option value="Free">Free</option>
-              <option value="Exclusive">Exclusive (Enrolled Only)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Publishing Status <span class="text-amber-500">*</span></label>
-            <select id="itemFormStatus" required class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <option value="ACTIVE">ACTIVE</option>
-              <option value="DRAFT">DRAFT</option>
-              <option value="ARCHIVED">ARCHIVED</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Resource Type</label>
-            <select id="itemFormResourceType" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-              <option value="SIMULATION">SIMULATION</option>
-              <option value="DOCUMENT">DOCUMENT</option>
-              <option value="PDF">PDF</option>
-              <option value="VIDEO">VIDEO</option>
-              <option value="WORKSHEET">WORKSHEET</option>
-              <option value="QUIZ">QUIZ</option>
-              <option value="MOCK_EXAM">MOCK_EXAM</option>
-              <option value="SOLUTION">SOLUTION</option>
-              <option value="LINK">LINK</option>
-              <option value="OTHER">OTHER</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Academic Level</label>
-            <input type="text" id="itemFormAcademicLevel" placeholder="All Levels" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Course Code</label>
-            <input type="text" id="itemFormCourseCode" placeholder="e.g. ME311" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Sort Order</label>
-            <input type="number" id="itemFormSortOrder" min="0" value="0" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Provider Name</label>
-            <input type="text" id="itemFormProvider" value="VectorEd Academy" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Program Tags (comma-separated)</label>
-            <input type="text" id="itemFormTags" placeholder="Civil, Mechanical, Electrical" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Thumbnail URL</label>
-          <input type="url" id="itemFormThumbnail" placeholder="https://..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-300 uppercase tracking-wider mb-1">Description</label>
-          <textarea id="itemFormDesc" rows="2" maxlength="1000" placeholder="Pedagogical description of this resource..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-500 resize-none"></textarea>
-        </div>
-
-        <div class="flex justify-end space-x-2 pt-2 border-t border-slate-800">
-          <button type="button" onclick="closeItemFormModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">Cancel</button>
-          <button type="submit" id="itemFormSubmitBtn" class="px-5 py-2 rounded-lg amber-gradient-btn text-slate-950 font-bold transition">Save Resource Item</button>
-        </div>
-      </form>
     </div>
   </div>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="w-full bg-[#1C2D4A] border-t border-slate-800/80 py-3 px-4 text-center text-[11px] text-slate-400">
+  <footer class="w-full bg-[#0B192C] border-t border-slate-800/80 py-3 px-4 text-center text-[11px] text-slate-500">
     <p>© 2026 VectorEd Academy. All rights reserved. Diagnostic Systems.</p>
   </footer>
 
@@ -774,30 +585,23 @@
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzzokQH4jnPOcDzb5ouEnWI4yuwhLnLmNh56D5ggBsuQqRaKWJA-UOs4k9SKbYobokDyQ/exec";
 
     /* ========================================================
-       2. STATE MANAGEMENT & PRESERVED ARCHETYPE DATA
+       2. STATE MANAGEMENT & ADMIN CONFIG
        ======================================================== */
     let currentLang = 'EN';
     let currentQuestionIndex = 0;
     let selectedAnswers = [null, null, null, null, null]; 
     let shuffledQuestions = [];
-    let leadDetails = {
-      fullName: '',
-      email: '',
-      phone: '',
-      program: '',
-      university: '',
-      yearLevel: '',
-      difficultSubjects: '',
-      marketResearchOptIn: false
-    };
+    let leadDetails = { fullName: '', email: '', phone: '', university: '', yearLevel: '', difficultSubjects: '' };
     let calculatedArchetypeKey = null;
-    let isSubmittingLead = false;
+    let isEnrolledMode = false;
 
-    // Shared Admin State Management
-    let currentAdminLibrary = 'SIMULATION';
-    let currentAdminTab = 'categories';
-    let adminCmsData = { categories: [], items: [] };
+    // Use specific study local storage key to prevent override from other tools
+    let adminPassword = localStorage.getItem('ved_study_admin_pw') || '123456';
+    let isAdminAuthenticated = false;
 
+    /* ========================================================
+       3. 5-OPTION QUESTION DATA (EN & TL)
+       ======================================================== */
     const defaultQuizQuestions = [
       {
         id: 1,
@@ -871,7 +675,12 @@
       }
     ];
 
-    const archetypeData = {
+    let quizQuestions = JSON.parse(localStorage.getItem('ved_study_quiz_questions')) || defaultQuizQuestions;
+
+    /* ========================================================
+       4. 4 ARCHETYPE PROFILES DATA & 2-COLUMN TECHNIQUES
+       ======================================================== */
+    const defaultArchetypeData = {
       A: {
         title: { EN: "The Overwhelmed Crammer ⏳", TL: "The Overwhelmed Crammer ⏳" },
         emoji: "⏳",
@@ -946,13 +755,99 @@
       }
     };
 
+    let archetypeData = JSON.parse(localStorage.getItem('ved_study_archetype_data')) || defaultArchetypeData;
+
+    // Default CTA & Result Screen Configs
+    const defaultFbCtaConfig = {
+      text: "Connect with Engr. Johnres Hipe on FB for your diagnostic breakdown",
+      url: "https://www.facebook.com/johnres.hipe.58/"
+    };
+    const defaultMasterpackConfig = {
+      title: "High Yield Energy MasterPack 🚀",
+      instruction: "To claim your free VectorEd formula vaults, prerequisite cheat sheets, and board strategy materials, <strong class=\"text-amber-400\">Message Our FB Page</strong> and type <span class=\"bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono font-bold\">\"DIAGNOSTICS\"</span>."
+    };
+    const defaultTeaserConfig = {
+      title: "🎁 Exclusive Student Opportunity Inside:",
+      text: "We have a special, limited-time 1-on-1 academic mentorship opportunity waiting for event attendees! Message our FB page now so we can share this special privilege with you."
+    };
+    const defaultActionBtnConfig = {
+      text: "Copy \"DIAGNOSTICS\" & Message Our Page",
+      url: "https://www.facebook.com/share/1NnxduVw9U/"
+    };
+    const defaultRetakeBtnConfig = {
+      text: "Retake Diagnostic Test"
+    };
+
+    let fbCtaConfig = JSON.parse(localStorage.getItem('ved_study_fb_cta_config')) || defaultFbCtaConfig;
+    let masterpackConfig = JSON.parse(localStorage.getItem('ved_study_masterpack_config')) || defaultMasterpackConfig;
+    let teaserConfig = JSON.parse(localStorage.getItem('ved_study_teaser_config')) || defaultTeaserConfig;
+    let actionBtnConfig = JSON.parse(localStorage.getItem('ved_study_action_btn_config')) || defaultActionBtnConfig;
+    let retakeBtnConfig = JSON.parse(localStorage.getItem('ved_study_retake_btn_config')) || defaultRetakeBtnConfig;
+
+    async function loadAdminConfigFromCloud() {
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=getConfig&tool=study_techniques`);
+        const data = await res.json();
+        if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+          if (data.quizQuestions) {
+            quizQuestions = data.quizQuestions;
+            localStorage.setItem('ved_study_quiz_questions', JSON.stringify(quizQuestions));
+          }
+          if (data.archetypeData) {
+            archetypeData = data.archetypeData;
+            localStorage.setItem('ved_study_archetype_data', JSON.stringify(archetypeData));
+          }
+          if (data.fbCtaConfig) {
+            fbCtaConfig = data.fbCtaConfig;
+            localStorage.setItem('ved_study_fb_cta_config', JSON.stringify(fbCtaConfig));
+          }
+          if (data.masterpackConfig) {
+            masterpackConfig = data.masterpackConfig;
+            localStorage.setItem('ved_study_masterpack_config', JSON.stringify(masterpackConfig));
+          }
+          if (data.teaserConfig) {
+            teaserConfig = data.teaserConfig;
+            localStorage.setItem('ved_study_teaser_config', JSON.stringify(teaserConfig));
+          }
+          if (data.actionBtnConfig) {
+            actionBtnConfig = data.actionBtnConfig;
+            localStorage.setItem('ved_study_action_btn_config', JSON.stringify(actionBtnConfig));
+          }
+          if (data.retakeBtnConfig) {
+            retakeBtnConfig = data.retakeBtnConfig;
+            localStorage.setItem('ved_study_retake_btn_config', JSON.stringify(retakeBtnConfig));
+          }
+          console.log("☁️ Successfully synced live Admin Config");
+        }
+      } catch (err) {
+        console.warn("Could not load cloud admin config, using local storage:", err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('mode') === 'enrolled') {
+        document.getElementById('screen1').classList.add('hidden');
+      }
+
+      loadAdminConfigFromCloud().then(() => {
+        applyResultScreenConfigs();
+        if (urlParams.get('mode') === 'enrolled') {
+          startEnrolledModeFast();
+        }
+      });
+    });
+
     /* ========================================================
-       3. VALIDATION & GATING
+       5. FORM VALIDATION LOGIC
        ======================================================== */
     function validateForm() {
       const fullName = document.getElementById('fullName').value.trim();
       const email = document.getElementById('email').value.trim();
       const phone = document.getElementById('phone').value.trim();
+      const university = document.getElementById('university').value.trim();
+      const yearLevel = document.getElementById('yearLevel').value;
+      const difficultSubjects = document.getElementById('difficultSubjects').value.trim();
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const isEmailValid = emailRegex.test(email);
@@ -964,7 +859,7 @@
       }
 
       const phoneRegex = /^09\d{9}$/;
-      const isPhoneValid = phone.length === 0 || phoneRegex.test(phone);
+      const isPhoneValid = phoneRegex.test(phone);
       const phoneError = document.getElementById('phoneError');
       if (phone.length > 0 && !isPhoneValid) {
         phoneError.classList.remove('hidden');
@@ -972,25 +867,69 @@
         phoneError.classList.add('hidden');
       }
 
-      // Mandatory fields: Full Name & Email
-      const isValid = fullName !== '' && isEmailValid && isPhoneValid;
+      const isValid = fullName !== '' && isEmailValid && isPhoneValid && university !== '' && yearLevel !== '' && difficultSubjects !== '';
       const startBtn = document.getElementById('startQuizBtn');
       startBtn.disabled = !isValid;
 
       if (isValid) {
-        leadDetails = {
-          fullName: fullName,
-          email: email,
-          phone: phone,
-          program: document.getElementById('program').value.trim(),
-          university: document.getElementById('university').value.trim(),
-          yearLevel: document.getElementById('yearLevel').value,
-          difficultSubjects: document.getElementById('difficultSubjects').value.trim(),
-          marketResearchOptIn: document.getElementById('researchOptIn').checked
-        };
+        leadDetails = { fullName, email, phone, university, yearLevel, difficultSubjects };
       }
     }
 
+    /* ========================================================
+       5B. ENROLLED STUDENT BYPASS MODE (URL TRIGGERED)
+       ======================================================== */
+    function startEnrolledModeFast() {
+      isEnrolledMode = true;
+      
+      leadDetails = {
+        fullName: 'Enrolled Scholar',
+        email: 'enrolled.scholar@vectored.ph',
+        phone: '09000000000',
+        university: 'VectorEd Internal',
+        yearLevel: 'Enrolled',
+        difficultSubjects: 'Internal Assessment'
+      };
+
+      prepareShuffledQuiz();
+      currentQuestionIndex = 0;
+      selectedAnswers = [null, null, null, null, null];
+
+      document.getElementById('screen1').classList.add('hidden');
+      document.getElementById('screen2').classList.remove('hidden');
+      
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ========================================================
+       6. LANGUAGE TOGGLE & SHUFFLING
+       ======================================================== */
+    function toggleLanguage() {
+      currentLang = (currentLang === 'EN') ? 'TL' : 'EN';
+      document.getElementById('langToggleText').textContent = currentLang === 'EN' ? 'EN | Taglish' : 'Taglish | EN';
+
+      if (!document.getElementById('screen2').classList.contains('hidden')) {
+        renderQuestion();
+      } else if (!document.getElementById('screen3').classList.contains('hidden')) {
+        renderResult();
+      }
+    }
+
+    function prepareShuffledQuiz() {
+      shuffledQuestions = quizQuestions.map(q => {
+        const optionsCopy = JSON.parse(JSON.stringify(q.options));
+        for (let i = optionsCopy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [optionsCopy[i], optionsCopy[j]] = [optionsCopy[j], optionsCopy[i]];
+        }
+        return { ...q, options: optionsCopy };
+      });
+    }
+
+    /* ========================================================
+       7. QUIZ NAVIGATION & SUBMIT HANDLER
+       ======================================================== */
     function handleFormSubmit(e) {
       e.preventDefault();
       validateForm();
@@ -1000,6 +939,15 @@
       const startBtn = document.getElementById('startQuizBtn');
       startBtn.disabled = true;
       document.getElementById('startBtnText').innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Initializing Diagnostic...';
+
+      leadDetails = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        university: document.getElementById('university').value.trim(),
+        yearLevel: document.getElementById('yearLevel').value,
+        difficultSubjects: document.getElementById('difficultSubjects').value.trim()
+      };
 
       setTimeout(() => {
         prepareShuffledQuiz();
@@ -1011,21 +959,7 @@
         
         renderQuestion();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 350);
-    }
-
-    /* ========================================================
-       4. QUIZ ENGINE
-       ======================================================== */
-    function prepareShuffledQuiz() {
-      shuffledQuestions = defaultQuizQuestions.map(q => {
-        const optionsCopy = JSON.parse(JSON.stringify(q.options));
-        for (let i = optionsCopy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [optionsCopy[i], optionsCopy[j]] = [optionsCopy[j], optionsCopy[i]];
-        }
-        return { ...q, options: optionsCopy };
-      });
+      }, 400);
     }
 
     function renderQuestion() {
@@ -1048,17 +982,17 @@
       q.options.forEach((opt, idx) => {
         const isSelected = selectedAnswers[currentQuestionIndex] === opt.key;
         const card = document.createElement('div');
-        card.className = `option-card p-3.5 sm:p-4 rounded-xl border bg-slate-900/90 flex items-start space-x-3 text-left cursor-pointer transition ${isSelected ? 'selected border-amber-500 bg-amber-500/10' : 'border-slate-700/80 hover:border-amber-500/50 hover:bg-slate-800/60'}`;
+        card.className = `option-card p-3.5 sm:p-4 rounded-xl border bg-slate-900/90 flex items-start space-x-3 sm:space-x-3.5 text-left cursor-pointer transition-all duration-200 ${isSelected ? 'selected border-amber-500 bg-amber-500/10 shadow-md shadow-amber-500/10' : 'border-slate-700/80 hover:border-amber-500/50 hover:bg-slate-800/60'}`;
         card.onclick = () => selectOption(opt.key);
 
         const rawText = opt.text[currentLang] || opt.text['EN'] || '';
         const cleanText = rawText.trim().replace(/^\n+|\n+$/g, '');
 
         card.innerHTML = `
-          <span class="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg ${isSelected ? 'bg-amber-500 text-slate-950 font-extrabold' : 'bg-slate-800 text-slate-300 font-bold border border-slate-700'} flex items-center justify-center text-xs sm:text-sm mt-0.5 select-none">
+          <span class="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg ${isSelected ? 'bg-amber-500 text-slate-950 font-extrabold border-amber-400' : 'bg-slate-800 text-slate-300 font-bold border-slate-700'} flex items-center justify-center text-xs sm:text-sm border transition-colors mt-0.5 select-none">
             ${badgeLetters[idx]}
           </span>
-          <span class="flex-1 min-w-0 text-xs sm:text-sm text-slate-200 leading-normal sm:leading-relaxed formatted-content">
+          <span class="flex-1 min-w-0 text-xs sm:text-sm text-slate-200 leading-normal sm:leading-relaxed font-normal formatted-content">
             ${cleanText}
           </span>
         `;
@@ -1068,10 +1002,11 @@
       document.getElementById('prevBtn').disabled = (currentQuestionIndex === 0);
 
       const nextBtn = document.getElementById('nextBtn');
-      nextBtn.disabled = selectedAnswers[currentQuestionIndex] === null;
+      const hasSelected = selectedAnswers[currentQuestionIndex] !== null;
+      nextBtn.disabled = !hasSelected;
 
       if (currentQuestionIndex === total - 1) {
-        document.getElementById('nextBtnText').textContent = currentLang === 'EN' ? 'Calculate Protocol 🚀' : 'Tapusin ang Diagnostic 🚀';
+        document.getElementById('nextBtnText').textContent = currentLang === 'EN' ? 'Finish Diagnostic 🚀' : 'Tapusin ang Diagnostic 🚀';
         document.getElementById('nextBtnIcon').className = 'fa-solid fa-check-double ml-1';
       } else {
         document.getElementById('nextBtnText').textContent = currentLang === 'EN' ? 'Next Question' : 'Susunod na Tanong';
@@ -1110,21 +1045,46 @@
       for (const key of ['A', 'B', 'C', 'D']) {
         if (counts[key] >= 3) return key;
       }
-      return selectedAnswers[4] || 'A';
+      const q5Answer = selectedAnswers[4];
+      if (q5Answer) return q5Answer;
+      return 'A';
     }
 
     function finishDiagnostic() {
       calculatedArchetypeKey = calculateArchetype();
 
       renderResult();
+      saveLeadToCloudBridge();
 
       document.getElementById('screen2').classList.add('hidden');
       document.getElementById('screen3').classList.remove('hidden');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      // Trigger serverless lead capture to backend
-      dispatchLeadToBackend();
+    function applyResultScreenConfigs() {
+      const fbBtn = document.getElementById('fbConnectBtn');
+      const fbText = document.getElementById('fbConnectText');
+      if (fbBtn && fbCtaConfig.url) fbBtn.href = fbCtaConfig.url;
+      if (fbText && fbCtaConfig.text) fbText.innerHTML = fbCtaConfig.text;
+
+      const mpTitle = document.getElementById('masterpackTitle');
+      const mpInst = document.getElementById('masterpackInstruction');
+      if (mpTitle && masterpackConfig.title) mpTitle.innerHTML = masterpackConfig.title;
+      if (mpInst && masterpackConfig.instruction) mpInst.innerHTML = masterpackConfig.instruction;
+
+      const tTitle = document.getElementById('teaserTitle');
+      const tText = document.getElementById('teaserText');
+      if (tTitle && teaserConfig.title) tTitle.innerHTML = teaserConfig.title;
+      if (tText && teaserConfig.text) tText.innerHTML = teaserConfig.text;
+
+      const actBtn = document.getElementById('actionBtn');
+      const actText = document.getElementById('actionBtnText');
+      if (actBtn && actionBtnConfig.url) actBtn.href = actionBtnConfig.url;
+      if (actText && actionBtnConfig.text) actText.innerHTML = actionBtnConfig.text;
+
+      const retBtn = document.getElementById('retakeBtn');
+      if (retBtn && retakeBtnConfig.text) retBtn.innerHTML = `<i class="fa-solid fa-rotate-left mr-1"></i> ${retakeBtnConfig.text}`;
     }
 
     function renderResult() {
@@ -1139,16 +1099,100 @@
       
       document.getElementById('tech2Title').innerHTML = data.tech2Title[currentLang];
       document.getElementById('tech2Desc').innerHTML = data.tech2Desc[currentLang];
+
+      applyResultScreenConfigs();
     }
 
-    function toggleLanguage() {
-      currentLang = (currentLang === 'EN') ? 'TL' : 'EN';
-      document.getElementById('langToggleText').textContent = currentLang === 'EN' ? 'EN | Taglish' : 'Taglish | EN';
+    /* ========================================================
+       8. SERVERLESS CLOUD SYNC & GSHEETS DISPATCH
+       ======================================================== */
+    async function saveLeadToCloudBridge() {
+      const payload = {
+        fullName: leadDetails.fullName,
+        email: leadDetails.email,
+        phone: leadDetails.phone,
+        university: leadDetails.university,
+        yearLevel: leadDetails.yearLevel,
+        subjects: leadDetails.difficultSubjects,
+        archetype: calculatedArchetypeKey && archetypeData[calculatedArchetypeKey] ? archetypeData[calculatedArchetypeKey].title.EN : 'Completed Diagnostic'
+      };
 
-      if (!document.getElementById('screen2').classList.contains('hidden')) {
-        renderQuestion();
-      } else if (!document.getElementById('screen3').classList.contains('hidden')) {
-        renderResult();
+      try {
+        const formParams = new URLSearchParams();
+        formParams.append("fullName", payload.fullName || "");
+        formParams.append("email", payload.email || "");
+        formParams.append("phone", payload.phone || "");
+        formParams.append("university", payload.university || "");
+        formParams.append("yearLevel", payload.yearLevel || "");
+        formParams.append("subjects", payload.subjects || "");
+        formParams.append("archetype", payload.archetype || "");
+
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formParams.toString()
+        });
+      } catch (err) {
+        console.error("Cloud lead sync error:", err);
+      }
+    }
+
+    async function saveAdminConfigToCloud(configObj) {
+      const statusEl = document.getElementById('adminSaveStatus');
+      const token = sessionStorage.getItem('ved_admin_token');
+      if (!token) {
+        if (statusEl) { statusEl.className = "text-xs font-mono text-rose-400"; statusEl.textContent = "Shared Admin session expired. Please sign in again."; }
+        isAdminAuthenticated = false;
+        document.getElementById('adminDashboardView').classList.add('hidden');
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        return;
+      }
+      if (statusEl) { statusEl.classList.remove('hidden'); statusEl.className = "text-xs font-mono text-amber-400"; statusEl.textContent = "Syncing config to Google Sheets..."; }
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveConfig', tool: 'study_techniques', config: configObj, authToken: token })
+        });
+        const result = await response.json();
+        if (!response.ok || !result || result.status !== 'success') throw new Error((result && result.message) || 'Cloud save rejected.');
+        if (statusEl) { statusEl.className = "text-xs font-mono text-emerald-400"; statusEl.textContent = "✓ Saved to Google Sheets!"; }
+        alert("✅ Dashboard configuration saved to Google Sheets.");
+      } catch (err) {
+        console.error('Cloud config save error:', err);
+        if (statusEl) { statusEl.className = "text-xs font-mono text-rose-400"; statusEl.textContent = "Cloud save failed: " + err.message; }
+        alert("Cloud save failed. Please check your Admin session and try again.");
+      }
+    }
+
+    function copyAndOpenFB(event) {
+      const fbUrl = actionBtnConfig.url || "https://www.facebook.com/share/1NnxduVw9U/";
+
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = "DIAGNOSTICS";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (e) {}
+
+      const copyToast = document.getElementById("copyToast");
+      if (copyToast) {
+        copyToast.classList.remove("hidden");
+      }
+
+      if (!event || !event.target.getAttribute('href')) {
+        if (event && event.preventDefault) event.preventDefault();
+        const win = window.open(fbUrl, "_blank", "noopener,noreferrer");
+        if (!win || win.closed || typeof win.closed === "undefined") {
+          if (window.top && window.top !== window.self) {
+            window.top.location.href = fbUrl;
+          } else {
+            window.location.href = fbUrl;
+          }
+        }
       }
     }
 
@@ -1159,740 +1203,408 @@
       calculatedArchetypeKey = null;
 
       document.getElementById('screen3').classList.add('hidden');
-      document.getElementById('leadForm').reset();
-      document.getElementById('startBtnText').innerHTML = 'Start Diagnostic Quiz 🚀';
-      validateForm();
-      document.getElementById('screen1').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
-    /* ========================================================
-       5. CENTRALIZED BACKEND LEAD DISPATCH (captureLead)
-       ======================================================== */
-    async function dispatchLeadToBackend() {
-      if (isSubmittingLead) return;
-      isSubmittingLead = true;
-
-      const statusBanner = document.getElementById('cloudSyncStatusBanner');
-      statusBanner.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-amber-400"></i><span>Saving result to VectorEd Cloud...</span>';
-
-      const resolvedArchetype = archetypeData[calculatedArchetypeKey] ? archetypeData[calculatedArchetypeKey].title.EN : 'Study Techniques Completed';
-
-      const payload = {
-        action: "captureLead",
-        source: "STUDY_TECHNIQUES",
-        fullName: leadDetails.fullName,
-        email: leadDetails.email,
-        phone: leadDetails.phone,
-        university: leadDetails.university,
-        yearLevel: leadDetails.yearLevel,
-        academicProgram: leadDetails.program,
-        subjects: leadDetails.difficultSubjects,
-        archetype: resolvedArchetype,
-        marketResearchOptIn: leadDetails.marketResearchOptIn,
-        privacyVersion: "1.0"
-      };
-
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          throw new Error(`Backend returned HTTP ${response.status}.`);
-        }
-        const resJson = await response.json();
-
-        // Stage 3B.4 Contract: data.data.leadId with fallback to data.leadId
-        const leadId = (resJson.data && resJson.data.leadId) ? resJson.data.leadId : resJson.leadId;
-
-        if (resJson && resJson.status === "success") {
-          statusBanner.className = "mt-2 text-xs py-1.5 px-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40 inline-flex items-center gap-2 text-emerald-300";
-          statusBanner.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400"></i><span>Study protocol archived (ID: ${leadId || 'Active'})</span>`;
-        } else {
-          throw new Error(resJson.message || "Failed to confirm save.");
-        }
-      } catch (err) {
-        console.warn("Apps Script submission note:", err);
-        statusBanner.className = "mt-2 text-xs py-1.5 px-3 rounded-lg bg-slate-900 border border-slate-700 inline-flex items-center gap-2 text-slate-300";
-        statusBanner.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i><span>Your result is ready, but cloud saving could not be confirmed. Please try again later.</span>';
-      } finally {
-        isSubmittingLead = false;
-      }
-    }
-
-    /* ========================================================
-       6. SHARED ADMIN MODE IMPLEMENTATION (Stage 3B.5 Contract)
-       ======================================================== */
-    function getAdminToken() {
-      return sessionStorage.getItem('ved_admin_token');
-    }
-
-    function setAdminToken(token) {
-      if (token) {
-        sessionStorage.setItem('ved_admin_token', token);
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('mode') === 'enrolled') {
+        startEnrolledModeFast();
       } else {
-        sessionStorage.removeItem('ved_admin_token');
+        isEnrolledMode = false;
+        document.getElementById('leadForm').reset();
+        document.getElementById('startBtnText').innerHTML = 'Start Diagnostic Quiz 🚀';
+        validateForm();
+        document.getElementById('screen1').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
     function openAdminModal() {
       document.getElementById('adminModal').classList.remove('hidden');
-      checkAdminSessionState();
+      if (isAdminAuthenticated) {
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminDashboardView').classList.remove('hidden');
+        renderAdminQuestionsEditor();
+      } else {
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        document.getElementById('adminDashboardView').classList.add('hidden');
+      }
     }
 
     function closeAdminModal() {
       document.getElementById('adminModal').classList.add('hidden');
     }
 
-    function showAdminWorkspaceAlert(message, isError = false) {
-      const alertEl = document.getElementById('adminWorkspaceAlert');
-      alertEl.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-500/40', 'bg-rose-950/80', 'text-rose-300', 'border-rose-500/40');
-      if (isError) {
-        alertEl.classList.add('bg-rose-950/80', 'text-rose-300', 'border-rose-500/40');
-        alertEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ${message}`;
-      } else {
-        alertEl.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border-emerald-500/40');
-        alertEl.innerHTML = `<i class="fa-solid fa-check-circle mr-1.5"></i> ${message}`;
-      }
-      setTimeout(() => alertEl.classList.add('hidden'), 4500);
-    }
-
-    async function checkAdminSessionState() {
-      const token = getAdminToken();
-      if (!token) {
-        renderAdminAuthView();
-        return;
-      }
-
+    async function authenticateAdmin() {
+      const username = (document.getElementById('sharedAdminUsername')?.value || 'admin').trim() || 'admin';
+      const password = document.getElementById('adminPasswordInput').value;
+      const errorEl = document.getElementById('adminAuthError');
+      const button = document.querySelector('#adminLoginView button[onclick="authenticateAdmin()"]');
+      if (!password) { errorEl.textContent = 'Please enter your administrator password.'; errorEl.classList.remove('hidden'); return; }
+      if (button) { button.disabled = true; button.textContent = 'Authenticating...'; }
       try {
         const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "verifyAdminSession", authToken: token })
-        });
-        const resJson = await response.json();
-
-        if (resJson && resJson.status === "success" && resJson.code === "SESSION_VALID") {
-          renderAdminWorkspaceView();
-          loadAdminCmsData();
-        } else {
-          setAdminToken(null);
-          renderAdminAuthView();
-        }
-      } catch (err) {
-        console.warn("Session verification network issue:", err);
-        renderAdminAuthView();
-      }
-    }
-
-    function renderAdminAuthView() {
-      document.getElementById('adminAuthView').classList.remove('hidden');
-      document.getElementById('adminWorkspaceView').classList.add('hidden');
-      document.getElementById('adminPassword').value = '';
-    }
-
-    function renderAdminWorkspaceView() {
-      document.getElementById('adminAuthView').classList.add('hidden');
-      document.getElementById('adminWorkspaceView').classList.remove('hidden');
-    }
-
-    async function handleAdminLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById('adminUsername').value.trim() || 'admin';
-      const password = document.getElementById('adminPassword').value;
-      const submitBtn = document.getElementById('adminLoginSubmitBtn');
-      const alertEl = document.getElementById('adminLoginAlert');
-
-      alertEl.classList.add('hidden');
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Verifying Credentials...';
-
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminLogin", username: username, password: password })
-        });
-        const resJson = await response.json();
-
-        if (resJson && resJson.status === "success" && resJson.data && resJson.data.token) {
-          setAdminToken(resJson.data.token);
-          renderAdminWorkspaceView();
-          loadAdminCmsData();
-        } else {
-          alertEl.className = "p-3 rounded-xl text-xs border bg-rose-950/80 text-rose-300 border-rose-500/40";
-          alertEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> ${resJson.message || 'Authentication rejected.'}`;
-          alertEl.classList.remove('hidden');
-        }
-      } catch (err) {
-        alertEl.className = "p-3 rounded-xl text-xs border bg-rose-950/80 text-rose-300 border-rose-500/40";
-        alertEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Connection failure: ${err.message}`;
-        alertEl.classList.remove('hidden');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Authenticate & Open Workspace';
-      }
-    }
-
-    async function handleAdminLogout() {
-      const token = getAdminToken();
-      if (token) {
-        try {
-          await fetch(WEB_APP_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "adminLogout", authToken: token })
-          });
-        } catch (e) {}
-      }
-      setAdminToken(null);
-      renderAdminAuthView();
-    }
-
-    function switchAdminLibrary(libraryType) {
-      currentAdminLibrary = libraryType;
-      loadAdminCmsData();
-    }
-
-    function switchAdminTab(tabName) {
-      currentAdminTab = tabName;
-      const catTab = document.getElementById('adminTabCategories');
-      const itemTab = document.getElementById('adminTabItems');
-      const catBtn = document.getElementById('tabCategoriesBtn');
-      const itemBtn = document.getElementById('tabItemsBtn');
-
-      if (tabName === 'categories') {
-        catTab.classList.remove('hidden');
-        itemTab.classList.add('hidden');
-        catBtn.className = "px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition";
-        itemBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-      } else {
-        catTab.classList.add('hidden');
-        itemTab.classList.remove('hidden');
-        itemBtn.className = "px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition";
-        catBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-      }
-    }
-
-    /* ========================================================
-       7. ADMIN CMS DATA RETRIEVAL (getAdminCmsData)
-       ======================================================== */
-    async function loadAdminCmsData() {
-      const token = getAdminToken();
-      if (!token) {
-        renderAdminAuthView();
-        return;
-      }
-
-      const catList = document.getElementById('adminCategoriesList');
-      const itemList = document.getElementById('adminItemsList');
-      catList.innerHTML = '<div class="py-6 text-center text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Loading categories...</div>';
-      itemList.innerHTML = '<div class="py-6 text-center text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Loading items...</div>';
-
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "getAdminCmsData",
-            authToken: token,
-            libraryType: currentAdminLibrary
-          })
-        });
-        const resJson = await response.json();
-
-        if (resJson && resJson.status === "success" && resJson.data) {
-          adminCmsData = resJson.data;
-          renderAdminCategoriesList();
-          populateCategoryDropdowns();
-          renderAdminItemsList();
-        } else if (resJson.code === "UNAUTHORIZED") {
-          setAdminToken(null);
-          renderAdminAuthView();
-        } else {
-          showAdminWorkspaceAlert(resJson.message || 'Failed to fetch CMS records.', true);
-        }
-      } catch (err) {
-        showAdminWorkspaceAlert(`Network failure: ${err.message}`, true);
-      }
-    }
-
-    /* ========================================================
-       8. CATEGORY CRUD INTERFACE
-       ======================================================== */
-    function renderAdminCategoriesList() {
-      const container = document.getElementById('adminCategoriesList');
-      container.innerHTML = '';
-
-      if (!adminCmsData.categories || adminCmsData.categories.length === 0) {
-        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 bg-slate-950/40 rounded-xl border border-slate-800">No categories found in this library. Create your first category above.</div>';
-        return;
-      }
-
-      adminCmsData.categories.forEach(cat => {
-        const row = document.createElement('div');
-        row.className = `p-3.5 rounded-xl border flex items-center justify-between gap-3 ${cat.isActive ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-950/40 border-slate-800/60 opacity-60'}`;
-        
-        const parentBadge = cat.parentId ? `<span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Subcategory of: ${cat.parentId}</span>` : '';
-        const statusBadge = cat.isActive 
-          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase">Active</span>`
-          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 uppercase">Inactive</span>`;
-
-        row.innerHTML = `
-          <div class="flex items-start space-x-3 min-w-0">
-            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 text-amber-400 flex items-center justify-center shrink-0 text-sm mt-0.5">
-              <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
-            </div>
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center space-x-2">
-                <span class="text-xs font-bold text-white truncate">${cat.name}</span>
-                ${statusBadge}
-                ${parentBadge}
-              </div>
-              <p class="text-[11px] text-slate-400 truncate">${cat.description || 'No description provided.'}</p>
-              <div class="text-[10px] font-mono text-slate-500">ID: ${cat.id} | Sort: ${cat.sortOrder}</div>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-1.5 shrink-0">
-            <button onclick="moveCmsRecord('categories', '${cat.id}', -1)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="Move Up" ${adminCmsData.categories[0] && adminCmsData.categories[0].id === cat.id ? 'disabled style="opacity:.35;cursor:not-allowed"' : ''}>
-              <i class="fa-solid fa-chevron-up"></i>
-            </button>
-            <button onclick="moveCmsRecord('categories', '${cat.id}', 1)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="Move Down" ${adminCmsData.categories[adminCmsData.categories.length - 1] && adminCmsData.categories[adminCmsData.categories.length - 1].id === cat.id ? 'disabled style="opacity:.35;cursor:not-allowed"' : ''}>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <button onclick="openCategoryFormModal('${cat.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-medium border border-slate-700 transition" title="Edit Category">
-              <i class="fa-solid fa-pen-to-square"></i>
-            </button>
-            ${cat.isActive ? `
-              <button onclick="archiveCategory('${cat.id}', '${cat.name}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium transition" title="Archive Category">
-                <i class="fa-solid fa-box-archive"></i>
-              </button>
-            ` : `
-              <button onclick="reactivateCategory('${cat.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-medium transition" title="Reactivate Category">
-                <i class="fa-solid fa-rotate-left"></i>
-              </button>
-            `}
-          </div>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function populateCategoryDropdowns() {
-      const parentSelect = document.getElementById('catFormParentId');
-      const itemCatSelect = document.getElementById('itemFormCategory');
-      const filterCatSelect = document.getElementById('adminItemCategoryFilter');
-
-      parentSelect.innerHTML = '<option value="">None (Top-Level Category)</option>';
-      itemCatSelect.innerHTML = '<option value="" disabled selected>Select Target Category</option>';
-      filterCatSelect.innerHTML = '<option value="ALL">All Categories</option>';
-
-      adminCmsData.categories.forEach(cat => {
-        if (cat.isActive && !cat.parentId) {
-          parentSelect.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
-        }
-        if (cat.isActive) {
-          itemCatSelect.innerHTML += `<option value="${cat.id}">${cat.name} (${cat.id})</option>`;
-        }
-        filterCatSelect.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
-      });
-    }
-
-    function openCategoryFormModal(categoryId = null) {
-      const modal = document.getElementById('categoryFormModal');
-      const title = document.getElementById('categoryModalTitle');
-      const form = document.getElementById('categoryForm');
-      form.reset();
-
-      if (categoryId) {
-        const cat = adminCmsData.categories.find(c => c.id === categoryId);
-        if (!cat) return;
-        title.textContent = 'Edit Category: ' + cat.name;
-        document.getElementById('catFormId').value = cat.id;
-        document.getElementById('catFormName').value = cat.name;
-        document.getElementById('catFormParentId').value = cat.parentId || '';
-        document.getElementById('catFormIcon').value = cat.icon || 'fa-folder';
-        document.getElementById('catFormSortOrder').value = cat.sortOrder || 0;
-        document.getElementById('catFormIsActive').value = cat.isActive ? 'true' : 'false';
-        document.getElementById('catFormDesc').value = cat.description || '';
-      } else {
-        title.textContent = `Add New ${currentAdminLibrary} Category`;
-        document.getElementById('catFormId').value = '';
-        document.getElementById('catFormSortOrder').value = (adminCmsData.categories.length + 1) * 10;
-        document.getElementById('catFormIsActive').value = 'true';
-      }
-      modal.classList.remove('hidden');
-    }
-
-    function closeCategoryFormModal() {
-      document.getElementById('categoryFormModal').classList.add('hidden');
-    }
-
-    async function handleCategorySave(e) {
-      e.preventDefault();
-      const token = getAdminToken();
-      if (!token) return;
-
-      const submitBtn = document.getElementById('catFormSubmitBtn');
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Saving...';
-
-      const payload = {
-        action: "saveCategory",
-        authToken: token,
-        category: {
-          id: document.getElementById('catFormId').value.trim() || undefined,
-          libraryType: currentAdminLibrary,
-          parentId: document.getElementById('catFormParentId').value.trim() || undefined,
-          name: document.getElementById('catFormName').value.trim(),
-          description: document.getElementById('catFormDesc').value.trim(),
-          icon: document.getElementById('catFormIcon').value.trim() || 'fa-folder',
-          sortOrder: parseInt(document.getElementById('catFormSortOrder').value || '0', 10),
-          isActive: document.getElementById('catFormIsActive').value === 'true'
-        }
-      };
-
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const resJson = await response.json();
-
-        if (resJson && resJson.status === "success") {
-          closeCategoryFormModal();
-          showAdminWorkspaceAlert(resJson.message || 'Category saved successfully.');
-          loadAdminCmsData();
-        } else {
-          alert('Save Error: ' + (resJson.message || 'Operation failed.'));
-        }
-      } catch (err) {
-        alert('Network communication error: ' + err.message);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Save Category';
-      }
-    }
-
-    async function archiveCategory(categoryId, categoryName) {
-      if (!confirm(`Are you sure you want to archive "${categoryName}"? Items linked to this category will become hidden from public view.`)) {
-        return;
-      }
-      const token = getAdminToken();
-      if (!token) return;
-
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "archiveCategory", authToken: token, categoryId: categoryId })
-        });
-        const resJson = await response.json();
-
-        if (resJson && resJson.status === "success") {
-          showAdminWorkspaceAlert('Category archived.');
-          loadAdminCmsData();
-        } else {
-          showAdminWorkspaceAlert(resJson.message || 'Archive failed.', true);
-        }
-      } catch (err) {
-        showAdminWorkspaceAlert(err.message, true);
-      }
-    }
-
-    async function reactivateCategory(categoryId) {
-      const cat = adminCmsData.categories.find(c => c.id === categoryId);
-      if (!cat) return;
-      const token = getAdminToken();
-      if (!token) return;
-
-      cat.isActive = true;
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "saveCategory", authToken: token, category: cat })
-        });
-        const resJson = await response.json();
-        if (resJson && resJson.status === "success") {
-          showAdminWorkspaceAlert('Category reactivated.');
-          loadAdminCmsData();
-        }
-      } catch (e) {
-        showAdminWorkspaceAlert('Reactivation failed: ' + e.message, true);
-      }
-    }
-
-    /* ========================================================
-       9. ITEM CRUD INTERFACE
-       ======================================================== */
-    function renderAdminItemsList(filteredItems = null) {
-      const container = document.getElementById('adminItemsList');
-      container.innerHTML = '';
-
-      const items = filteredItems || adminCmsData.items;
-
-      if (!items || items.length === 0) {
-        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 bg-slate-950/40 rounded-xl border border-slate-800">No matching items found. Add your first resource item above.</div>';
-        return;
-      }
-
-      items.forEach(it => {
-        const row = document.createElement('div');
-        const isArchived = it.status === 'ARCHIVED';
-        row.className = `p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isArchived ? 'bg-slate-950/40 border-slate-800/60 opacity-60' : 'bg-slate-950/80 border-slate-800'}`;
-
-        const modeBadge = it.accessMode === 'Exclusive'
-          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase"><i class="fa-solid fa-crown mr-1"></i>Exclusive</span>`
-          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase">Free</span>`;
-
-        let statusClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
-        if (it.status === 'DRAFT') statusClass = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
-        if (it.status === 'ARCHIVED') statusClass = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
-
-        row.innerHTML = `
-          <div class="min-w-0 space-y-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-xs font-bold text-white truncate">${it.title}</span>
-              ${modeBadge}
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold border uppercase ${statusClass}">${it.status}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">${it.resourceType}</span>
-            </div>
-            <p class="text-[11px] text-slate-400 line-clamp-1">${it.description || 'No description.'}</p>
-            <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono text-slate-500">
-              <span>ID: ${it.id}</span>
-              <span>• Category: ${it.categoryId}</span>
-              <span>• Target: <a href="${it.resourceUrl}" target="_blank" class="text-amber-400/80 hover:underline truncate max-w-[200px] inline-block">${it.resourceUrl}</a></span>
-              <span>• Sort: ${it.sortOrder}</span>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-1.5 shrink-0 self-end sm:self-center">
-            ${!filteredItems ? `
-              <button onclick="moveCmsRecord('items', '${it.id}', -1)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="Move Up" ${adminCmsData.items[0] && adminCmsData.items[0].id === it.id ? 'disabled style="opacity:.35;cursor:not-allowed"' : ''}>
-                <i class="fa-solid fa-chevron-up"></i>
-              </button>
-              <button onclick="moveCmsRecord('items', '${it.id}', 1)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="Move Down" ${adminCmsData.items[adminCmsData.items.length - 1] && adminCmsData.items[adminCmsData.items.length - 1].id === it.id ? 'disabled style="opacity:.35;cursor:not-allowed"' : ''}>
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-            ` : ''}
-            <button onclick="openItemFormModal('${it.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-medium border border-slate-700 transition" title="Edit Item">
-              <i class="fa-solid fa-pen-to-square"></i>
-            </button>
-            ${!isArchived ? `
-              <button onclick="archiveItem('${it.id}', '${it.title}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium transition" title="Archive Item">
-                <i class="fa-solid fa-box-archive"></i>
-              </button>
-            ` : `
-              <button onclick="reactivateItem('${it.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-medium transition" title="Restore Item">
-                <i class="fa-solid fa-rotate-left"></i>
-              </button>
-            `}
-          </div>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    async function moveCmsRecord(recordType, recordId, direction) {
-      const isCategory = recordType === 'categories';
-      const records = (isCategory ? adminCmsData.categories : adminCmsData.items).slice()
-        .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
-      const currentIndex = records.findIndex(record => record.id === recordId);
-      const targetIndex = currentIndex + direction;
-      if (currentIndex < 0 || targetIndex < 0 || targetIndex >= records.length) return;
-
-      const moved = records.splice(currentIndex, 1)[0];
-      records.splice(targetIndex, 0, moved);
-      const action = isCategory ? 'reorderCategories' : 'reorderItems';
-      const order = records.map((record, index) => ({ id: record.id, sortOrder: index + 1 }));
-
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: action,
-            authToken: getAdminToken(),
-            libraryType: currentAdminLibrary,
-            order: order
-          })
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'adminLogin', username: username, password: password })
         });
         const result = await response.json();
-        if (result && result.status === 'success') {
-          showAdminWorkspaceAlert(isCategory ? 'Category order updated.' : 'Item order updated.');
-          await loadAdminCmsData();
-        } else if (result && result.code === 'UNAUTHORIZED') {
-          setAdminToken(null);
-          renderAdminAuthView();
+        if (result && result.status === 'success' && result.data && result.data.token) {
+          sessionStorage.setItem('ved_admin_token', result.data.token);
+          isAdminAuthenticated = true;
+          errorEl.classList.add('hidden');
+          document.getElementById('adminLoginView').classList.add('hidden');
+          document.getElementById('adminDashboardView').classList.remove('hidden');
+          await loadAdminConfigFromCloud();
+          renderAdminQuestionsEditor();
         } else {
-          showAdminWorkspaceAlert((result && result.message) || 'Unable to update order.', true);
+          errorEl.textContent = (result && result.message) || 'Authentication failed. Check your shared Admin credentials.';
+          errorEl.classList.remove('hidden');
         }
-      } catch (error) {
-        showAdminWorkspaceAlert('Reordering failed: ' + error.message, true);
+      } catch (err) {
+        console.error('Shared admin login failed:', err);
+        errorEl.textContent = 'Unable to reach shared Admin authentication. Please try again.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = 'Authenticate & Access'; }
       }
     }
 
-    function filterAdminItems() {
-      const query = document.getElementById('adminItemSearchInput').value.toLowerCase().trim();
-      const catFilter = document.getElementById('adminItemCategoryFilter').value;
-      const statusFilter = document.getElementById('adminItemStatusFilter').value;
+    function verifySecurityQuestion() {
+      const answer = document.getElementById('secQuestionAnswer').value.trim().toLowerCase();
+      const validAnswers = ['jan 01, 2025', 'jan 1, 2025', 'january 1, 2025', 'january 01, 2025'];
 
-      const filtered = adminCmsData.items.filter(it => {
-        const matchesQuery = !query || it.title.toLowerCase().includes(query) || it.id.toLowerCase().includes(query) || (it.courseCode && it.courseCode.toLowerCase().includes(query));
-        const matchesCat = (catFilter === 'ALL') || (it.categoryId === catFilter);
-        const matchesStatus = (statusFilter === 'ALL') || (it.status === statusFilter);
-        return matchesQuery && matchesCat && matchesStatus;
+      if (validAnswers.includes(answer)) {
+        document.getElementById('secQuestionError').classList.add('hidden');
+        document.getElementById('secQuestionStep').classList.add('hidden');
+        document.getElementById('changePwStep').classList.remove('hidden');
+      } else {
+        document.getElementById('secQuestionError').classList.remove('hidden');
+      }
+    }
+
+    function saveNewPassword() {
+      const newPw = document.getElementById('newAdminPassword').value.trim();
+      if (newPw.length < 4) {
+        alert("Password must be at least 4 characters long.");
+        return;
+      }
+      adminPassword = newPw;
+      localStorage.setItem('ved_study_admin_pw', newPw);
+
+      document.getElementById('pwChangeSuccess').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('pwChangeSuccess').classList.add('hidden');
+      }, 3000);
+    }
+
+    function insertFormattingTag(fieldId, tagType) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const text = el.value;
+      const selected = text.substring(start, end);
+      let formatted = "";
+      if (tagType === 'bold') formatted = `<b>${selected || 'bold text'}</b>`;
+      else if (tagType === 'italic') formatted = `<i>${selected || 'italic text'}</i>`;
+      else if (tagType === 'gold') formatted = `<span class="text-amber-400 font-bold">${selected || 'gold text'}</span>`;
+      else if (tagType === 'break') formatted = `\n\n`;
+
+      el.value = text.substring(0, start) + formatted + text.substring(end);
+      el.focus();
+    }
+
+    function renderAdminQuestionsEditor() {
+      const container = document.getElementById('adminQuestionsEditor');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const qBox = document.createElement('div');
+        qBox.className = 'bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-3';
+        const optionLabels = { A: 'Option A (Overwhelmed)', B: 'Option B (Passive)', C: 'Option C (Struggler)', D: 'Option D (Panicker)' };
+        let optionsHTML = '';
+
+        q.options.forEach((opt, optIdx) => {
+          const optEnId = `admin_opt_${idx}_${optIdx}_en`;
+          const optTlId = `admin_opt_${idx}_${optIdx}_tl`;
+          optionsHTML += `
+            <div class="p-2.5 bg-slate-900/80 rounded-lg border border-slate-800 space-y-1.5">
+              <div class="text-[11px] font-bold text-amber-500">${optionLabels[opt.key] || 'Option ' + opt.key}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="block text-[9px] text-slate-400 uppercase font-semibold">EN Copy</label>
+                    <div class="space-x-1">
+                      <button type="button" onclick="insertFormattingTag('${optEnId}','bold')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Bold</button>
+                      <button type="button" onclick="insertFormattingTag('${optEnId}','italic')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Italic</button>
+                    </div>
+                  </div>
+                  <textarea id="${optEnId}" rows="2" class="w-full px-2 py-1 bg-slate-950 border border-slate-700 rounded text-[11px] text-white focus:outline-none focus:border-amber-500">${opt.text.EN}</textarea>
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="block text-[9px] text-slate-400 uppercase font-semibold">Taglish Copy</label>
+                    <div class="space-x-1">
+                      <button type="button" onclick="insertFormattingTag('${optTlId}','bold')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Bold</button>
+                      <button type="button" onclick="insertFormattingTag('${optTlId}','italic')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Italic</button>
+                    </div>
+                  </div>
+                  <textarea id="${optTlId}" rows="2" class="w-full px-2 py-1 bg-slate-950 border border-slate-700 rounded text-[11px] text-white focus:outline-none focus:border-amber-500">${opt.text.TL || opt.text.EN}</textarea>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        qBox.innerHTML = `
+          <div class="font-bold text-amber-400 text-xs flex justify-between items-center border-b border-slate-800 pb-1.5">
+            <span>Question ${idx + 1} Editor</span>
+            <span class="text-[10px] text-slate-400 font-normal">ID: ${q.id}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Category Title (EN)</label>
+              <input type="text" id="admin_cat_en_${idx}" value="${q.category.EN}" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Category Title (Taglish)</label>
+              <input type="text" id="admin_cat_tl_${idx}" value="${q.category.TL || q.category.EN}" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Question Prompt (EN)</label>
+              <textarea id="admin_qtext_en_${idx}" rows="2" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">${q.questionText.EN}</textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Question Prompt (Taglish)</label>
+              <textarea id="admin_qtext_tl_${idx}" rows="2" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">${q.questionText.TL || q.questionText.EN}</textarea>
+            </div>
+          </div>
+          <div class="space-y-2 pt-1">
+            <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Answer Choices (Options A, B, C, D)</div>
+            ${optionsHTML}
+          </div>
+        `;
+        container.appendChild(qBox);
       });
 
-      renderAdminItemsList(filtered);
+      renderAdminArchetypeEditor();
+      renderAdminCtasEditor();
     }
 
-    function openItemFormModal(itemId = null) {
-      const modal = document.getElementById('itemFormModal');
-      const title = document.getElementById('itemModalTitle');
-      const form = document.getElementById('itemForm');
-      form.reset();
+    function renderAdminArchetypeEditor() {
+      const container = document.getElementById('adminArchetypeEditor');
+      container.innerHTML = '';
 
-      if (itemId) {
-        const it = adminCmsData.items.find(i => i.id === itemId);
-        if (!it) return;
-        title.textContent = 'Edit Item: ' + it.title;
-        document.getElementById('itemFormId').value = it.id;
-        document.getElementById('itemFormTitle').value = it.title;
-        document.getElementById('itemFormCategory').value = it.categoryId;
-        document.getElementById('itemFormSubcategory').value = it.subcategoryId || '';
-        document.getElementById('itemFormUrl').value = it.resourceUrl;
-        document.getElementById('itemFormAccessMode').value = it.accessMode || 'Free';
-        document.getElementById('itemFormStatus').value = it.status || 'ACTIVE';
-        document.getElementById('itemFormResourceType').value = it.resourceType || 'DOCUMENT';
-        document.getElementById('itemFormAcademicLevel').value = it.academicLevel || 'All Levels';
-        document.getElementById('itemFormCourseCode').value = it.courseCode || '';
-        document.getElementById('itemFormSortOrder').value = it.sortOrder || 0;
-        document.getElementById('itemFormProvider').value = it.providerName || 'VectorEd Academy';
-        document.getElementById('itemFormTags').value = Array.isArray(it.programTags) ? it.programTags.join(', ') : '';
-        document.getElementById('itemFormThumbnail').value = it.thumbnailUrl || '';
-        document.getElementById('itemFormDesc').value = it.description || '';
-      } else {
-        title.textContent = `Add New ${currentAdminLibrary} Item`;
-        document.getElementById('itemFormId').value = '';
-        document.getElementById('itemFormAccessMode').value = 'Free';
-        document.getElementById('itemFormStatus').value = 'ACTIVE';
-        document.getElementById('itemFormResourceType').value = (currentAdminLibrary === 'SIMULATION') ? 'SIMULATION' : 'DOCUMENT';
-        document.getElementById('itemFormSortOrder').value = (adminCmsData.items.length + 1) * 10;
-      }
-      modal.classList.remove('hidden');
+      const keys = ['A', 'B', 'C', 'D'];
+      keys.forEach(key => {
+        const arch = archetypeData[key];
+        const archBox = document.createElement('div');
+        archBox.className = 'bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2.5';
+
+        const sumEnId = `admin_arch_sum_en_${key}`;
+        const sumTlId = `admin_arch_sum_tl_${key}`;
+        
+        const t1TitleEnId = `admin_arch_t1title_en_${key}`;
+        const t1TitleTlId = `admin_arch_t1title_tl_${key}`;
+        const t1DescEnId = `admin_arch_t1desc_en_${key}`;
+        const t1DescTlId = `admin_arch_t1desc_tl_${key}`;
+
+        const t2TitleEnId = `admin_arch_t2title_en_${key}`;
+        const t2TitleTlId = `admin_arch_t2title_tl_${key}`;
+        const t2DescEnId = `admin_arch_t2desc_en_${key}`;
+        const t2DescTlId = `admin_arch_t2desc_tl_${key}`;
+
+        archBox.innerHTML = `
+          <div class="font-bold text-amber-400 text-xs border-b border-slate-800 pb-1 flex items-center justify-between">
+            <span>${arch.title.EN}</span>
+            <span class="text-[10px] text-slate-400 font-mono">Archetype Key: ${key}</span>
+          </div>
+          
+          <!-- SUMMARY EDITORS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="block text-[10px] text-slate-400 uppercase font-semibold">Summary (EN)</label>
+                <div class="space-x-1">
+                  <button type="button" onclick="insertFormattingTag('${sumEnId}','bold')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Bold</button>
+                  <button type="button" onclick="insertFormattingTag('${sumEnId}','italic')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Italic</button>
+                </div>
+              </div>
+              <textarea id="${sumEnId}" rows="3" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">${arch.summary.EN}</textarea>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="block text-[10px] text-slate-400 uppercase font-semibold">Summary (Taglish)</label>
+                <div class="space-x-1">
+                  <button type="button" onclick="insertFormattingTag('${sumTlId}','bold')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Bold</button>
+                  <button type="button" onclick="insertFormattingTag('${sumTlId}','italic')" class="px-1.5 py-0.5 text-[9px] bg-slate-800 text-amber-400 rounded hover:bg-slate-700">Italic</button>
+                </div>
+              </div>
+              <textarea id="${sumTlId}" rows="3" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-amber-500">${arch.summary.TL}</textarea>
+            </div>
+          </div>
+
+          <!-- TECHNIQUE 1 EDITORS -->
+          <div class="border-t border-slate-800/80 pt-2 mt-2">
+            <h5 class="text-[10px] text-slate-300 font-bold mb-2">Column 1: Strategy</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+              <input type="text" id="${t1TitleEnId}" value="${arch.tech1Title.EN}" placeholder="Tech 1 Title (EN)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+              <input type="text" id="${t1TitleTlId}" value="${arch.tech1Title.TL}" placeholder="Tech 1 Title (TL)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <textarea id="${t1DescEnId}" rows="2" placeholder="Tech 1 Desc (EN)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:border-amber-500">${arch.tech1Desc.EN}</textarea>
+              <textarea id="${t1DescTlId}" rows="2" placeholder="Tech 1 Desc (TL)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:border-amber-500">${arch.tech1Desc.TL}</textarea>
+            </div>
+          </div>
+
+          <!-- TECHNIQUE 2 EDITORS -->
+          <div class="border-t border-slate-800/80 pt-2 mt-2">
+            <h5 class="text-[10px] text-slate-300 font-bold mb-2">Column 2: Strategy</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+              <input type="text" id="${t2TitleEnId}" value="${arch.tech2Title.EN}" placeholder="Tech 2 Title (EN)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+              <input type="text" id="${t2TitleTlId}" value="${arch.tech2Title.TL}" placeholder="Tech 2 Title (TL)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <textarea id="${t2DescEnId}" rows="2" placeholder="Tech 2 Desc (EN)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:border-amber-500">${arch.tech2Desc.EN}</textarea>
+              <textarea id="${t2DescTlId}" rows="2" placeholder="Tech 2 Desc (TL)" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:border-amber-500">${arch.tech2Desc.TL}</textarea>
+            </div>
+          </div>
+        `;
+        container.appendChild(archBox);
+      });
     }
 
-    function closeItemFormModal() {
-      document.getElementById('itemFormModal').classList.add('hidden');
+    function renderAdminCtasEditor() {
+      document.getElementById('admin_fb_connect_text').value = fbCtaConfig.text;
+      document.getElementById('admin_fb_connect_url').value = fbCtaConfig.url;
+
+      document.getElementById('admin_masterpack_title').value = masterpackConfig.title;
+      document.getElementById('admin_masterpack_instruction').value = masterpackConfig.instruction;
+
+      document.getElementById('admin_teaser_title').value = teaserConfig.title;
+      document.getElementById('admin_teaser_text').value = teaserConfig.text;
+
+      document.getElementById('admin_action_btn_text').value = actionBtnConfig.text;
+      document.getElementById('admin_action_btn_url').value = actionBtnConfig.url;
+
+      document.getElementById('admin_retake_btn_text').value = retakeBtnConfig.text;
     }
 
-    async function handleItemSave(e) {
-      e.preventDefault();
-      const token = getAdminToken();
-      if (!token) return;
+    function saveAdminContentChanges() {
+      quizQuestions.forEach((q, idx) => {
+        const catEnInput = document.getElementById(`admin_cat_en_${idx}`);
+        const catTlInput = document.getElementById(`admin_cat_tl_${idx}`);
+        const qTextEnInput = document.getElementById(`admin_qtext_en_${idx}`);
+        const qTextTlInput = document.getElementById(`admin_qtext_tl_${idx}`);
 
-      const submitBtn = document.getElementById('itemFormSubmitBtn');
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Saving Item...';
+        if (catEnInput) q.category.EN = catEnInput.value.trim();
+        if (catTlInput) q.category.TL = catTlInput.value.trim();
+        if (qTextEnInput) q.questionText.EN = qTextEnInput.value.trim();
+        if (qTextTlInput) q.questionText.TL = qTextTlInput.value.trim();
 
-      const tags = document.getElementById('itemFormTags').value.split(',').map(s => s.trim()).filter(Boolean);
+        q.options.forEach((opt, optIdx) => {
+          const optEnInput = document.getElementById(`admin_opt_${idx}_${optIdx}_en`);
+          const optTlInput = document.getElementById(`admin_opt_${idx}_${optIdx}_tl`);
+          if (optEnInput) opt.text.EN = optEnInput.value.trim();
+          if (optTlInput) opt.text.TL = optTlInput.value.trim();
+        });
+      });
 
-      const payload = {
-        action: "saveItem",
-        authToken: token,
-        item: {
-          id: document.getElementById('itemFormId').value.trim() || undefined,
-          libraryType: currentAdminLibrary,
-          categoryId: document.getElementById('itemFormCategory').value.trim(),
-          subcategoryId: document.getElementById('itemFormSubcategory').value.trim() || undefined,
-          title: document.getElementById('itemFormTitle').value.trim(),
-          description: document.getElementById('itemFormDesc').value.trim(),
-          resourceUrl: document.getElementById('itemFormUrl').value.trim(),
-          providerName: document.getElementById('itemFormProvider').value.trim(),
-          thumbnailUrl: document.getElementById('itemFormThumbnail').value.trim(),
-          academicLevel: document.getElementById('itemFormAcademicLevel').value.trim(),
-          courseCode: document.getElementById('itemFormCourseCode').value.trim(),
-          programTags: tags,
-          resourceType: document.getElementById('itemFormResourceType').value,
-          accessMode: document.getElementById('itemFormAccessMode').value,
-          status: document.getElementById('itemFormStatus').value,
-          sortOrder: parseInt(document.getElementById('itemFormSortOrder').value || '0', 10)
-        }
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const sumEn = document.getElementById(`admin_arch_sum_en_${key}`);
+        const sumTl = document.getElementById(`admin_arch_sum_tl_${key}`);
+        
+        const t1TitleEn = document.getElementById(`admin_arch_t1title_en_${key}`);
+        const t1TitleTl = document.getElementById(`admin_arch_t1title_tl_${key}`);
+        const t1DescEn = document.getElementById(`admin_arch_t1desc_en_${key}`);
+        const t1DescTl = document.getElementById(`admin_arch_t1desc_tl_${key}`);
+        
+        const t2TitleEn = document.getElementById(`admin_arch_t2title_en_${key}`);
+        const t2TitleTl = document.getElementById(`admin_arch_t2title_tl_${key}`);
+        const t2DescEn = document.getElementById(`admin_arch_t2desc_en_${key}`);
+        const t2DescTl = document.getElementById(`admin_arch_t2desc_tl_${key}`);
+
+        if (sumEn && archetypeData[key]) archetypeData[key].summary.EN = sumEn.value.trim();
+        if (sumTl && archetypeData[key]) archetypeData[key].summary.TL = sumTl.value.trim();
+
+        if (t1TitleEn && archetypeData[key]) archetypeData[key].tech1Title.EN = t1TitleEn.value.trim();
+        if (t1TitleTl && archetypeData[key]) archetypeData[key].tech1Title.TL = t1TitleTl.value.trim();
+        if (t1DescEn && archetypeData[key]) archetypeData[key].tech1Desc.EN = t1DescEn.value.trim();
+        if (t1DescTl && archetypeData[key]) archetypeData[key].tech1Desc.TL = t1DescTl.value.trim();
+
+        if (t2TitleEn && archetypeData[key]) archetypeData[key].tech2Title.EN = t2TitleEn.value.trim();
+        if (t2TitleTl && archetypeData[key]) archetypeData[key].tech2Title.TL = t2TitleTl.value.trim();
+        if (t2DescEn && archetypeData[key]) archetypeData[key].tech2Desc.EN = t2DescEn.value.trim();
+        if (t2DescTl && archetypeData[key]) archetypeData[key].tech2Desc.TL = t2DescTl.value.trim();
+      });
+
+      fbCtaConfig.text = document.getElementById('admin_fb_connect_text').value.trim();
+      fbCtaConfig.url = document.getElementById('admin_fb_connect_url').value.trim();
+
+      masterpackConfig.title = document.getElementById('admin_masterpack_title').value.trim();
+      masterpackConfig.instruction = document.getElementById('admin_masterpack_instruction').value.trim();
+
+      teaserConfig.title = document.getElementById('admin_teaser_title').value.trim();
+      teaserConfig.text = document.getElementById('admin_teaser_text').value.trim();
+
+      actionBtnConfig.text = document.getElementById('admin_action_btn_text').value.trim();
+      actionBtnConfig.url = document.getElementById('admin_action_btn_url').value.trim();
+
+      retakeBtnConfig.text = document.getElementById('admin_retake_btn_text').value.trim();
+
+      const fullConfig = {
+        quizQuestions: quizQuestions,
+        archetypeData: archetypeData,
+        fbCtaConfig: fbCtaConfig,
+        masterpackConfig: masterpackConfig,
+        teaserConfig: teaserConfig,
+        actionBtnConfig: actionBtnConfig,
+        retakeBtnConfig: retakeBtnConfig
       };
 
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const resJson = await response.json();
+      localStorage.setItem('ved_study_quiz_questions', JSON.stringify(quizQuestions));
+      localStorage.setItem('ved_study_archetype_data', JSON.stringify(archetypeData));
+      localStorage.setItem('ved_study_fb_cta_config', JSON.stringify(fbCtaConfig));
+      localStorage.setItem('ved_study_masterpack_config', JSON.stringify(masterpackConfig));
+      localStorage.setItem('ved_study_teaser_config', JSON.stringify(teaserConfig));
+      localStorage.setItem('ved_study_action_btn_config', JSON.stringify(actionBtnConfig));
+      localStorage.setItem('ved_study_retake_btn_config', JSON.stringify(retakeBtnConfig));
 
-        if (resJson && resJson.status === "success") {
-          closeItemFormModal();
-          showAdminWorkspaceAlert(resJson.message || 'Item successfully saved.');
-          loadAdminCmsData();
-        } else {
-          alert('Save Error: ' + (resJson.message || 'Failed to save item.'));
-        }
-      } catch (err) {
-        alert('Communication error: ' + err.message);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Save Resource Item';
-      }
+      saveAdminConfigToCloud(fullConfig);
+      closeAdminModal();
     }
 
-    async function archiveItem(itemId, itemTitle) {
-      if (!confirm(`Archive "${itemTitle}"? It will no longer be visible on public dashboards.`)) return;
-      const token = getAdminToken();
-      if (!token) return;
+    function resetContentToDefault() {
+      if (confirm("Are you sure you want to reset all questions and archetype details to default?")) {
+        quizQuestions = JSON.parse(JSON.stringify(defaultQuizQuestions));
+        archetypeData = JSON.parse(JSON.stringify(defaultArchetypeData));
+        fbCtaConfig = JSON.parse(JSON.stringify(defaultFbCtaConfig));
+        masterpackConfig = JSON.parse(JSON.stringify(defaultMasterpackConfig));
+        teaserConfig = JSON.parse(JSON.stringify(defaultTeaserConfig));
+        actionBtnConfig = JSON.parse(JSON.stringify(defaultActionBtnConfig));
+        retakeBtnConfig = JSON.parse(JSON.stringify(defaultRetakeBtnConfig));
 
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "archiveItem", authToken: token, itemId: itemId })
-        });
-        const resJson = await response.json();
-        if (resJson && resJson.status === "success") {
-          showAdminWorkspaceAlert('Item archived.');
-          loadAdminCmsData();
-        } else {
-          showAdminWorkspaceAlert(resJson.message || 'Archive failed.', true);
-        }
-      } catch (err) {
-        showAdminWorkspaceAlert(err.message, true);
-      }
-    }
+        localStorage.removeItem('ved_study_quiz_questions');
+        localStorage.removeItem('ved_study_archetype_data');
+        localStorage.removeItem('ved_study_fb_cta_config');
+        localStorage.removeItem('ved_study_masterpack_config');
+        localStorage.removeItem('ved_study_teaser_config');
+        localStorage.removeItem('ved_study_action_btn_config');
+        localStorage.removeItem('ved_study_retake_btn_config');
 
-    async function reactivateItem(itemId) {
-      const it = adminCmsData.items.find(i => i.id === itemId);
-      if (!it) return;
-      const token = getAdminToken();
-      if (!token) return;
+        const fullConfig = {
+          quizQuestions: quizQuestions,
+          archetypeData: archetypeData,
+          fbCtaConfig: fbCtaConfig,
+          masterpackConfig: masterpackConfig,
+          teaserConfig: teaserConfig,
+          actionBtnConfig: actionBtnConfig,
+          retakeBtnConfig: retakeBtnConfig
+        };
 
-      it.status = 'ACTIVE';
-      try {
-        const response = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "saveItem", authToken: token, item: it })
-        });
-        const resJson = await response.json();
-        if (resJson && resJson.status === "success") {
-          showAdminWorkspaceAlert('Item restored to Active status.');
-          loadAdminCmsData();
-        }
-      } catch (e) {
-        showAdminWorkspaceAlert('Restore failed: ' + e.message, true);
+        saveAdminConfigToCloud(fullConfig);
+        renderAdminQuestionsEditor();
       }
     }
   </script>
