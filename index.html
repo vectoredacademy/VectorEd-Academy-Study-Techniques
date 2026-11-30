@@ -239,7 +239,6 @@
             <textarea id="difficultSubjects" rows="2" placeholder="e.g. Calculus, Physics, Accounting" oninput="validateForm()" class="w-full px-3 py-2 bg-slate-900/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
           </div>
 
-
           <!-- Marketing Attribution: Referral Source -->
           <div>
             <label for="referralSource" class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1.5 ml-1">
@@ -264,6 +263,18 @@
                 <option value="Other">Other</option>
               </select>
             </div>
+          </div>
+
+          <!-- Privacy Disclosure & Research Consent -->
+          <div class="p-3 bg-slate-950/70 border border-slate-800 rounded-xl space-y-2 text-[11px] text-slate-400 leading-relaxed">
+            <p>
+              <i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i>
+              <strong>Privacy Notice:</strong> We collect your academic profile to diagnose your study bottlenecks, personalize recommendations, and deliver specialized tutoring advisories.
+            </p>
+            <label class="flex items-start space-x-2 pt-1 cursor-pointer select-none text-slate-300">
+              <input type="checkbox" id="researchOptIn" class="mt-0.5 w-4 h-4 rounded border-slate-700 text-amber-500 focus:ring-amber-500 bg-slate-900">
+              <span>(Optional) I consent to VectorEd Academy analyzing anonymized diagnostic submissions to improve educational research and study programs.</span>
+            </label>
           </div>
 
           <div class="pt-2">
@@ -368,6 +379,53 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- ================= STRATEGIC 3-TIER CONVERSION CTA HIERARCHY ================= -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/80 border border-amber-500/40 space-y-3 text-center mb-5 shadow-2xl">
+          <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-amber-500/20 text-amber-400 mb-0.5">
+            <i class="fa-solid fa-graduation-cap text-base"></i>
+          </div>
+          <h4 class="text-sm sm:text-base font-extrabold text-white font-display">
+            Accelerate Your Academic Transformation
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-md mx-auto">
+            Ready to overcome your study bottlenecks? Match your curriculum with our elite engineering tutoring programs and test-taking strategies.
+          </p>
+
+          <!-- 1. PRIMARY CTA: Smart Program Matcher -->
+          <a 
+            href="https://smart-package-matcher.netlify.app/?utm_source=chatgpt.com" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm sm:text-base text-slate-950 amber-gradient-btn shadow-xl flex items-center justify-center space-x-2.5 transform transition hover:scale-[1.01]"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+            <span>Find Your Ideal Tutoring Program</span>
+            <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+          </a>
+
+          <!-- 2. SECONDARY CTA: Trial Class Booking -->
+          <a 
+            href="https://vectored-academy.netlify.app/?utm_source=chatgpt.com#book-trial" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 shadow flex items-center justify-center space-x-2 transition"
+          >
+            <i class="fa-solid fa-calendar-check text-amber-400"></i>
+            <span>Claim Your Free 20-Minute Trial Class</span>
+          </a>
+
+          <!-- 3. TERTIARY CTA: Facebook Page -->
+          <a 
+            href="https://www.facebook.com/VectorEd.Academy?utm_source=chatgpt.com" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="w-full py-2 px-4 rounded-xl font-medium text-xs text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800 flex items-center justify-center space-x-2 transition"
+          >
+            <i class="fa-brands fa-facebook text-slate-400"></i>
+            <span>Follow VectorEd Academy on Facebook</span>
+          </a>
         </div>
 
         <!-- Dynamic FB CONNECT CTA -->
@@ -543,7 +601,13 @@
               <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
                 <div class="font-bold text-xs text-slate-300 flex items-center justify-between">
                   <span>High Yield MasterPack Box</span>
-                  <span class="text-[10px] text-amber-400 font-mono">Main Reward Card</span>
+                  <div class="flex items-center space-x-2">
+                    <label class="text-[10px] text-slate-300 flex items-center space-x-1 cursor-pointer">
+                      <input type="checkbox" id="admin_masterpack_visible" class="rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-0">
+                      <span>Show Card</span>
+                    </label>
+                    <span class="text-[10px] text-amber-400 font-mono">Main Reward Card</span>
+                  </div>
                 </div>
                 <div>
                   <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">MasterPack Title</label>
@@ -568,7 +632,13 @@
               <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
                 <div class="font-bold text-xs text-slate-300 flex items-center justify-between">
                   <span>Primary Message & Copy CTA Button</span>
-                  <span class="text-[10px] text-amber-400 font-mono">FB Page Action</span>
+                  <div class="flex items-center space-x-2">
+                    <label class="text-[10px] text-slate-300 flex items-center space-x-1 cursor-pointer">
+                      <input type="checkbox" id="admin_action_btn_visible" class="rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-0">
+                      <span>Show Action Button</span>
+                    </label>
+                    <span class="text-[10px] text-amber-400 font-mono">FB Page Action</span>
+                  </div>
                 </div>
                 <div>
                   <label class="block text-[10px] text-slate-400 uppercase font-semibold mb-0.5">Action Button Label Text</label>
@@ -790,6 +860,7 @@
       url: "https://www.facebook.com/johnres.hipe.58/"
     };
     const defaultMasterpackConfig = {
+      visible: true,
       title: "High Yield Energy MasterPack 🚀",
       instruction: "To claim your free VectorEd formula vaults, prerequisite cheat sheets, and board strategy materials, <strong class=\"text-amber-400\">Message Our FB Page</strong> and type <span class=\"bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono font-bold\">\"DIAGNOSTICS\"</span>."
     };
@@ -798,6 +869,7 @@
       text: "We have a special, limited-time 1-on-1 academic mentorship opportunity waiting for event attendees! Message our FB page now so we can share this special privilege with you."
     };
     const defaultActionBtnConfig = {
+      visible: true,
       text: "Copy \"DIAGNOSTICS\" & Message Our Page",
       url: "https://www.facebook.com/share/1NnxduVw9U/"
     };
@@ -900,7 +972,16 @@
       startBtn.disabled = !isValid;
 
       if (isValid) {
-        leadDetails = { fullName, email, phone, university, yearLevel, difficultSubjects, referralSource };
+        leadDetails = {
+          fullName,
+          email,
+          phone,
+          university,
+          yearLevel,
+          difficultSubjects,
+          referralSource,
+          marketResearchOptIn: document.getElementById('researchOptIn')?.checked || false
+        };
       }
     }
 
@@ -916,7 +997,8 @@
         phone: '09000000000',
         university: 'VectorEd Internal',
         yearLevel: 'Enrolled',
-        difficultSubjects: 'Internal Assessment'
+        difficultSubjects: 'Internal Assessment',
+        marketResearchOptIn: false
       };
 
       prepareShuffledQuiz();
@@ -975,7 +1057,8 @@
         university: document.getElementById('university').value.trim(),
         yearLevel: document.getElementById('yearLevel').value,
         difficultSubjects: document.getElementById('difficultSubjects').value.trim(),
-        referralSource: document.getElementById('referralSource').value
+        referralSource: document.getElementById('referralSource').value,
+        marketResearchOptIn: document.getElementById('researchOptIn')?.checked || false
       };
 
       setTimeout(() => {
@@ -1097,6 +1180,15 @@
       if (fbBtn && fbCtaConfig.url) fbBtn.href = fbCtaConfig.url;
       if (fbText && fbCtaConfig.text) fbText.innerHTML = fbCtaConfig.text;
 
+      const mpContainer = document.getElementById('masterpackContainer');
+      if (mpContainer) {
+        if (masterpackConfig.visible === false) {
+          mpContainer.classList.add('hidden');
+        } else {
+          mpContainer.classList.remove('hidden');
+        }
+      }
+
       const mpTitle = document.getElementById('masterpackTitle');
       const mpInst = document.getElementById('masterpackInstruction');
       if (mpTitle && masterpackConfig.title) mpTitle.innerHTML = masterpackConfig.title;
@@ -1109,7 +1201,14 @@
 
       const actBtn = document.getElementById('actionBtn');
       const actText = document.getElementById('actionBtnText');
-      if (actBtn && actionBtnConfig.url) actBtn.href = actionBtnConfig.url;
+      if (actBtn) {
+        if (actionBtnConfig.visible === false) {
+          actBtn.parentElement.classList.add('hidden');
+        } else {
+          actBtn.parentElement.classList.remove('hidden');
+        }
+        if (actionBtnConfig.url) actBtn.href = actionBtnConfig.url;
+      }
       if (actText && actionBtnConfig.text) actText.innerHTML = actionBtnConfig.text;
 
       const retBtn = document.getElementById('retakeBtn');
@@ -1144,6 +1243,8 @@
         yearLevel: leadDetails.yearLevel,
         subjects: leadDetails.difficultSubjects,
         referralSource: leadDetails.referralSource || '',
+        marketResearchOptIn: leadDetails.marketResearchOptIn || false,
+        privacyVersion: '1.0',
         action: 'captureLead',
         source: 'STUDY_TECHNIQUES',
         archetype: calculatedArchetypeKey && archetypeData[calculatedArchetypeKey] ? archetypeData[calculatedArchetypeKey].title.EN : 'Completed Diagnostic'
@@ -1161,6 +1262,8 @@
         formParams.append("action", payload.action);
         formParams.append("source", payload.source);
         formParams.append("referralSource", payload.referralSource || "");
+        formParams.append("marketResearchOptIn", String(payload.marketResearchOptIn));
+        formParams.append("privacyVersion", payload.privacyVersion);
 
         await fetch(WEB_APP_URL, {
           method: "POST",
@@ -1193,11 +1296,10 @@
         const result = await response.json();
         if (!response.ok || !result || result.status !== 'success') throw new Error((result && result.message) || 'Cloud save rejected.');
         if (statusEl) { statusEl.className = "text-xs font-mono text-emerald-400"; statusEl.textContent = "✓ Saved to Google Sheets!"; }
-        alert("✅ Dashboard configuration saved to Google Sheets.");
+        console.log("✅ Dashboard configuration saved to Google Sheets.");
       } catch (err) {
         console.error('Cloud config save error:', err);
         if (statusEl) { statusEl.className = "text-xs font-mono text-rose-400"; statusEl.textContent = "Cloud save failed: " + err.message; }
-        alert("Cloud save failed. Please check your Admin session and try again.");
       }
     }
 
@@ -1319,7 +1421,7 @@
     function saveNewPassword() {
       const newPw = document.getElementById('newAdminPassword').value.trim();
       if (newPw.length < 4) {
-        alert("Password must be at least 4 characters long.");
+        console.warn("Password must be at least 4 characters long.");
         return;
       }
       adminPassword = newPw;
@@ -1514,12 +1616,14 @@
       document.getElementById('admin_fb_connect_text').value = fbCtaConfig.text;
       document.getElementById('admin_fb_connect_url').value = fbCtaConfig.url;
 
+      document.getElementById('admin_masterpack_visible').checked = masterpackConfig.visible !== false;
       document.getElementById('admin_masterpack_title').value = masterpackConfig.title;
       document.getElementById('admin_masterpack_instruction').value = masterpackConfig.instruction;
 
       document.getElementById('admin_teaser_title').value = teaserConfig.title;
       document.getElementById('admin_teaser_text').value = teaserConfig.text;
 
+      document.getElementById('admin_action_btn_visible').checked = actionBtnConfig.visible !== false;
       document.getElementById('admin_action_btn_text').value = actionBtnConfig.text;
       document.getElementById('admin_action_btn_url').value = actionBtnConfig.url;
 
@@ -1577,12 +1681,14 @@
       fbCtaConfig.text = document.getElementById('admin_fb_connect_text').value.trim();
       fbCtaConfig.url = document.getElementById('admin_fb_connect_url').value.trim();
 
+      masterpackConfig.visible = document.getElementById('admin_masterpack_visible').checked;
       masterpackConfig.title = document.getElementById('admin_masterpack_title').value.trim();
       masterpackConfig.instruction = document.getElementById('admin_masterpack_instruction').value.trim();
 
       teaserConfig.title = document.getElementById('admin_teaser_title').value.trim();
       teaserConfig.text = document.getElementById('admin_teaser_text').value.trim();
 
+      actionBtnConfig.visible = document.getElementById('admin_action_btn_visible').checked;
       actionBtnConfig.text = document.getElementById('admin_action_btn_text').value.trim();
       actionBtnConfig.url = document.getElementById('admin_action_btn_url').value.trim();
 
@@ -1611,36 +1717,34 @@
     }
 
     function resetContentToDefault() {
-      if (confirm("Are you sure you want to reset all questions and archetype details to default?")) {
-        quizQuestions = JSON.parse(JSON.stringify(defaultQuizQuestions));
-        archetypeData = JSON.parse(JSON.stringify(defaultArchetypeData));
-        fbCtaConfig = JSON.parse(JSON.stringify(defaultFbCtaConfig));
-        masterpackConfig = JSON.parse(JSON.stringify(defaultMasterpackConfig));
-        teaserConfig = JSON.parse(JSON.stringify(defaultTeaserConfig));
-        actionBtnConfig = JSON.parse(JSON.stringify(defaultActionBtnConfig));
-        retakeBtnConfig = JSON.parse(JSON.stringify(defaultRetakeBtnConfig));
+      quizQuestions = JSON.parse(JSON.stringify(defaultQuizQuestions));
+      archetypeData = JSON.parse(JSON.stringify(defaultArchetypeData));
+      fbCtaConfig = JSON.parse(JSON.stringify(defaultFbCtaConfig));
+      masterpackConfig = JSON.parse(JSON.stringify(defaultMasterpackConfig));
+      teaserConfig = JSON.parse(JSON.stringify(defaultTeaserConfig));
+      actionBtnConfig = JSON.parse(JSON.stringify(defaultActionBtnConfig));
+      retakeBtnConfig = JSON.parse(JSON.stringify(defaultRetakeBtnConfig));
 
-        localStorage.removeItem('ved_study_quiz_questions');
-        localStorage.removeItem('ved_study_archetype_data');
-        localStorage.removeItem('ved_study_fb_cta_config');
-        localStorage.removeItem('ved_study_masterpack_config');
-        localStorage.removeItem('ved_study_teaser_config');
-        localStorage.removeItem('ved_study_action_btn_config');
-        localStorage.removeItem('ved_study_retake_btn_config');
+      localStorage.removeItem('ved_study_quiz_questions');
+      localStorage.removeItem('ved_study_archetype_data');
+      localStorage.removeItem('ved_study_fb_cta_config');
+      localStorage.removeItem('ved_study_masterpack_config');
+      localStorage.removeItem('ved_study_teaser_config');
+      localStorage.removeItem('ved_study_action_btn_config');
+      localStorage.removeItem('ved_study_retake_btn_config');
 
-        const fullConfig = {
-          quizQuestions: quizQuestions,
-          archetypeData: archetypeData,
-          fbCtaConfig: fbCtaConfig,
-          masterpackConfig: masterpackConfig,
-          teaserConfig: teaserConfig,
-          actionBtnConfig: actionBtnConfig,
-          retakeBtnConfig: retakeBtnConfig
-        };
+      const fullConfig = {
+        quizQuestions: quizQuestions,
+        archetypeData: archetypeData,
+        fbCtaConfig: fbCtaConfig,
+        masterpackConfig: masterpackConfig,
+        teaserConfig: teaserConfig,
+        actionBtnConfig: actionBtnConfig,
+        retakeBtnConfig: retakeBtnConfig
+      };
 
-        saveAdminConfigToCloud(fullConfig);
-        renderAdminQuestionsEditor();
-      }
+      saveAdminConfigToCloud(fullConfig);
+      renderAdminQuestionsEditor();
     }
   </script>
 </body>
