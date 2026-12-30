@@ -366,14 +366,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <!-- Technique Column 1 -->
               <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 flex flex-col items-center text-center shadow-lg transition hover:border-amber-500/50">
-                <img src="https://placehold.co/150x150/1E293B/F5A623?text=Method+1" alt="Technique 1" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg mb-3 shadow-md border border-slate-600">
+                <div class="relative w-full aspect-square max-w-[240px] mb-3 rounded-lg border border-slate-600 bg-slate-900 overflow-hidden flex items-center justify-center"><span id="tech1Fallback" class="text-xs text-amber-400">Method 1</span><img id="tech1Image" alt="" class="hidden absolute inset-0 w-full h-full object-contain" decoding="async"></div>
                 <h5 id="tech1Title" class="font-bold text-white text-sm mb-2">Technique 1 Title</h5>
                 <p id="tech1Desc" class="text-xs text-slate-300 leading-relaxed formatted-content">Technique 1 description goes here.</p>
               </div>
 
               <!-- Technique Column 2 -->
               <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 flex flex-col items-center text-center shadow-lg transition hover:border-amber-500/50">
-                <img src="https://placehold.co/150x150/1E293B/F5A623?text=Method+2" alt="Technique 2" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg mb-3 shadow-md border border-slate-600">
+                <div class="relative w-full aspect-square max-w-[240px] mb-3 rounded-lg border border-slate-600 bg-slate-900 overflow-hidden flex items-center justify-center"><span id="tech2Fallback" class="text-xs text-amber-400">Method 2</span><img id="tech2Image" alt="" class="hidden absolute inset-0 w-full h-full object-contain" decoding="async"></div>
                 <h5 id="tech2Title" class="font-bold text-white text-sm mb-2">Technique 2 Title</h5>
                 <p id="tech2Desc" class="text-xs text-slate-300 leading-relaxed formatted-content">Technique 2 description goes here.</p>
               </div>
@@ -1215,6 +1215,33 @@
       if (retBtn && retakeBtnConfig.text) retBtn.innerHTML = `<i class="fa-solid fa-rotate-left mr-1"></i> ${retakeBtnConfig.text}`;
     }
 
+    const techniqueImageFiles = {A:['pareto-principle','pomodoro-technique'],B:['active-recall','spaced-rehearsal'],C:['priming','feynman-technique'],D:['blurting-method','past-exams-simulation']};
+    function techniqueImagePath(key,n) {
+      const arch = archetypeData[key];
+      const field = 'tech'+n+'Image';
+      return arch && typeof arch[field] === 'string' ? arch[field] : 'images/study-techniques/'+techniqueImageFiles[key][n-1]+'.webp';
+    }
+    function validTechniqueImage(path) {
+      return !path || /^images\/study-techniques\/[a-zA-Z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(path);
+    }
+    function showTechniqueImage(img, fallback, path, alt) {
+      img.classList.add('hidden'); fallback.classList.remove('hidden');
+      img.onload = null; img.onerror = null; img.removeAttribute('src');
+      if (!path || !validTechniqueImage(path)) return;
+      img.alt = alt;
+      img.onload = () => {img.classList.remove('hidden'); fallback.classList.add('hidden');};
+      img.onerror = () => {img.classList.add('hidden'); fallback.classList.remove('hidden');};
+      img.src = path;
+    }
+    function addTechniqueImageEditor(parent,key,n) {
+      const wrap = document.createElement('div'); wrap.className='mt-3 space-y-2';
+      wrap.innerHTML = `<label class="block text-xs text-amber-400">Illustration path (blank = no image)</label><input class="w-full px-2 py-2 bg-slate-900 border border-slate-700 rounded text-xs text-white" type="text"><div class="flex gap-3 items-center"><div class="relative w-24 h-24 bg-slate-900 border border-slate-700 rounded flex items-center justify-center"><span class="text-[10px] text-slate-400 text-center">No image / not uploaded</span><img class="hidden absolute inset-0 w-full h-full object-contain" alt="Illustration preview"></div><button type="button" class="text-xs text-amber-400">Use default path</button></div><p class="text-[10px] text-slate-400">Upload the image to GitHub first. Use images/study-techniques/filename.webp</p>`;
+      const input=wrap.querySelector('input'); input.id=`admin_arch_image_${key}_${n}`; input.value=techniqueImagePath(key,n);
+      const preview=()=>showTechniqueImage(wrap.querySelector('img'),wrap.querySelector('span'),input.value.trim(),'Illustration preview');
+      input.addEventListener('change',preview); wrap.querySelector('button').onclick=()=>{input.value='images/study-techniques/'+techniqueImageFiles[key][n-1]+'.webp';preview();};
+      parent.appendChild(wrap); preview();
+    }
+
     function renderResult() {
       const data = archetypeData[calculatedArchetypeKey] || archetypeData['A'];
 
@@ -1228,6 +1255,8 @@
       document.getElementById('tech2Title').innerHTML = data.tech2Title[currentLang];
       document.getElementById('tech2Desc').innerHTML = data.tech2Desc[currentLang];
 
+      const imageKey = techniqueImageFiles[calculatedArchetypeKey] ? calculatedArchetypeKey : 'A';
+      [1,2].forEach(n=>showTechniqueImage(document.getElementById('tech'+n+'Image'),document.getElementById('tech'+n+'Fallback'),techniqueImagePath(imageKey,n),document.getElementById('tech'+n+'Title').textContent));
       applyResultScreenConfigs();
     }
 
@@ -1608,6 +1637,7 @@
             </div>
           </div>
         `;
+        [1,2].forEach(n=>addTechniqueImageEditor(archBox.querySelector(`#admin_arch_t${n}desc_en_${key}`).parentElement.parentElement,key,n));
         container.appendChild(archBox);
       });
     }
@@ -1650,6 +1680,10 @@
         });
       });
 
+      for (const key of ['A','B','C','D']) for (const n of [1,2]) {
+        const field=document.getElementById(`admin_arch_image_${key}_${n}`);
+        if (field && !validTechniqueImage(field.value.trim())) { alert('Invalid illustration path. Use images/study-techniques/filename.webp'); field.focus(); return; }
+      }
       ['A', 'B', 'C', 'D'].forEach(key => {
         const sumEn = document.getElementById(`admin_arch_sum_en_${key}`);
         const sumTl = document.getElementById(`admin_arch_sum_tl_${key}`);
@@ -1664,6 +1698,7 @@
         const t2DescEn = document.getElementById(`admin_arch_t2desc_en_${key}`);
         const t2DescTl = document.getElementById(`admin_arch_t2desc_tl_${key}`);
 
+        [1,2].forEach(n=>{const field=document.getElementById(`admin_arch_image_${key}_${n}`); if(field && archetypeData[key]) archetypeData[key]['tech'+n+'Image']=field.value.trim();});
         if (sumEn && archetypeData[key]) archetypeData[key].summary.EN = sumEn.value.trim();
         if (sumTl && archetypeData[key]) archetypeData[key].summary.TL = sumTl.value.trim();
 
