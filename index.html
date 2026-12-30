@@ -106,6 +106,14 @@
       white-space: pre-line;
     }
   </style>
+<style>
+.ved-image-skeleton{position:absolute;inset:0;background:#334155;border-radius:inherit;animation:vedPulse 1.4s ease-in-out infinite;pointer-events:none;z-index:1}
+.ved-image-skeleton[hidden]{display:none!important}
+@keyframes vedPulse{0%,100%{opacity:.85}50%{opacity:.35}}
+.ved-image-ready{animation:vedReveal .22s ease-out}
+@keyframes vedReveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ved-image-skeleton,.ved-image-ready{animation:none}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-navy-900">
 
@@ -929,7 +937,9 @@
         document.getElementById('screen1').classList.add('hidden');
       }
 
+      preloadTechniqueImages();
       loadAdminConfigFromCloud().then(() => {
+        preloadTechniqueImages();
         applyResultScreenConfigs();
         if (urlParams.get('mode') === 'enrolled') {
           startEnrolledModeFast();
@@ -1224,14 +1234,49 @@
     function validTechniqueImage(path) {
       return !path || /^images\/study-techniques\/[a-zA-Z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(path);
     }
+
+    const vedImageCache = new Map();
+    function vedPreload(path) {
+      if (!path) return Promise.resolve(null);
+      const url = new URL(path, document.baseURI).href;
+      if (vedImageCache.has(url)) return vedImageCache.get(url);
+      const promise = new Promise(resolve => {
+        const image = new Image(); image.referrerPolicy = 'no-referrer';
+        const timer = setTimeout(() => finish(null), 15000);
+        let done = false;
+        function finish(value) { if(done) return; done=true; clearTimeout(timer); resolve(value); }
+        image.onload = async () => { try { if(image.decode) await image.decode(); } catch (_) {} finish(image.naturalWidth ? image : null); };
+        image.onerror = () => finish(null);
+        image.src = url;
+      });
+      vedImageCache.set(url,promise);
+      promise.then(value => { if(!value && vedImageCache.get(url)===promise) vedImageCache.delete(url); });
+      return promise;
+    }
+    async function vedShowImage(img, fallback, path, alt, keepEmoji=false) {
+      const token = (img._vedToken || 0)+1; img._vedToken=token;
+      const parent=img.parentElement;
+      let skeleton=parent.querySelector('.ved-image-skeleton');
+      if(!skeleton){skeleton=document.createElement('div');skeleton.className='ved-image-skeleton';skeleton.setAttribute('aria-hidden','true');parent.appendChild(skeleton);}
+      skeleton.hidden=true; img.classList.add('hidden'); img.classList.remove('ved-image-ready');
+      fallback.classList.remove('hidden'); img.alt=alt;
+      if(!path){parent.removeAttribute('aria-busy');return;}
+      fallback.classList.add('hidden'); parent.setAttribute('aria-busy','true');
+      const delay=setTimeout(()=>{if(img._vedToken===token)skeleton.hidden=false;},80);
+      let loaded=null;
+      try { loaded=await vedPreload(path); if(!loaded && path.endsWith('.md.png')) loaded=await vedPreload(path.replace('.md.png','.png')); } catch(_) {}
+      clearTimeout(delay); if(img._vedToken!==token)return;
+      if(loaded){img.src=loaded.src; try{if(img.decode)await img.decode();}catch(_){} }
+      if(img._vedToken!==token)return;
+      skeleton.hidden=true; parent.removeAttribute('aria-busy');
+      if(loaded && img.naturalWidth){img.classList.remove('hidden');img.classList.add('ved-image-ready');if(keepEmoji)fallback.classList.remove('hidden');}
+      else {fallback.classList.remove('hidden');}
+    }
+    function preloadTechniqueImages() {
+      Object.keys(techniqueImageFiles).forEach(key=>[1,2].forEach(n=>{const path=techniqueImagePath(key,n);if(path && validTechniqueImage(path))vedPreload(path).catch(()=>{});}));
+    }
     function showTechniqueImage(img, fallback, path, alt) {
-      img.classList.add('hidden'); fallback.classList.remove('hidden');
-      img.onload = null; img.onerror = null; img.removeAttribute('src');
-      if (!path || !validTechniqueImage(path)) return;
-      img.alt = alt;
-      img.onload = () => {img.classList.remove('hidden'); fallback.classList.add('hidden');};
-      img.onerror = () => {img.classList.add('hidden'); fallback.classList.remove('hidden');};
-      img.src = path;
+      vedShowImage(img,fallback,validTechniqueImage(path)?path:'',alt);
     }
     function addTechniqueImageEditor(parent,key,n) {
       const wrap = document.createElement('div'); wrap.className='mt-3 space-y-2';
