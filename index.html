@@ -129,7 +129,7 @@
           </div>
           <div class="text-[10px] text-emerald-400 font-medium flex items-center space-x-1 mt-0.5">
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="headerCloudStatus">☁️ Cloud Sync: Active</span>
+            <span id="headerCloudStatus">☁️ Cloud Sync</span>
           </div>
         </div>
       </div>
@@ -344,6 +344,7 @@
           <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
             Your Diagnostic Archetype Profile
           </h2>
+          <p id="leadSaveStatus" role="status" aria-live="polite" class="mt-2 text-xs font-medium text-amber-300"></p>
         </div>
 
         <!-- NEW 2-COLUMN ARCHETYPE LAYOUT -->
@@ -530,7 +531,7 @@
               <h4 class="font-bold text-amber-400 text-xs sm:text-sm flex items-center">
                 <i class="fa-solid fa-cloud-check mr-1.5 text-emerald-400"></i> Cloud Database Connection
               </h4>
-              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">Google Sheets Active</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">Google Sheets</span>
             </div>
             <p class="text-slate-400 text-xs">Test sending a sample ping lead to verify Google Sheets Web App connectivity in real-time.</p>
             <div class="pt-1 flex items-center space-x-2">
@@ -1308,6 +1309,21 @@
     /* ========================================================
        8. SERVERLESS CLOUD SYNC & GSHEETS DISPATCH
        ======================================================== */
+    let leadSyncSequence = 0;
+    async function postVerifiedLead(payload) {
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const result = await response.json();
+      if (!result || result.status !== 'success' || !result.data || !result.data.leadId) {
+        throw new Error(result && result.code ? result.code : 'No lead confirmation received');
+      }
+      return result.data.leadId;
+    }
+
     async function saveLeadToCloudBridge() {
       const payload = {
         fullName: leadDetails.fullName,
@@ -1324,29 +1340,48 @@
         archetype: calculatedArchetypeKey && archetypeData[calculatedArchetypeKey] ? archetypeData[calculatedArchetypeKey].title.EN : 'Completed Diagnostic'
       };
 
+      const attempt = ++leadSyncSequence;
+      const status = document.getElementById('leadSaveStatus');
+      const setStatus = (message, color) => {
+        if (attempt !== leadSyncSequence) return;
+        status.textContent = message;
+        status.className = 'mt-2 text-xs font-medium ' + color;
+      };
+      setStatus('Saving your submission...', 'text-amber-300');
       try {
-        const formParams = new URLSearchParams();
-        formParams.append("fullName", payload.fullName || "");
-        formParams.append("email", payload.email || "");
-        formParams.append("phone", payload.phone || "");
-        formParams.append("university", payload.university || "");
-        formParams.append("yearLevel", payload.yearLevel || "");
-        formParams.append("subjects", payload.subjects || "");
-        formParams.append("archetype", payload.archetype || "");
-        formParams.append("action", payload.action);
-        formParams.append("source", payload.source);
-        formParams.append("referralSource", payload.referralSource || "");
-        formParams.append("marketResearchOptIn", String(payload.marketResearchOptIn));
-        formParams.append("privacyVersion", payload.privacyVersion);
-
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: formParams.toString()
-        });
+        await postVerifiedLead(payload);
+        setStatus('Submission saved successfully.', 'text-emerald-400');
       } catch (err) {
-        console.error("Cloud lead sync error:", err);
+        console.warn('Lead save could not be confirmed:', err.message);
+        setStatus('Submission could not be confirmed. Your diagnostic result is still available.', 'text-amber-300');
+      }
+    }
+
+    async function testCloudConnection() {
+      if (!isAdminAuthenticated) return;
+      const status = document.getElementById('adminTestStatus');
+      const btn = document.querySelector('button[onclick="testCloudConnection()"]');
+      if (btn && btn.disabled) return;
+      if (btn) btn.disabled = true;
+      status.className = 'text-xs font-mono text-amber-400';
+      status.textContent = 'Sending test entry...';
+      try {
+        const leadId = await postVerifiedLead({
+          action: 'captureLead',
+          source: 'STUDY_TECHNIQUES',
+          fullName: 'TEST - Admin Connection Check',
+          email: 'test@example.com',
+          archetype: 'TEST - Admin Connection Check',
+          marketResearchOptIn: false,
+          privacyVersion: '1.0'
+        });
+        status.className = 'text-xs font-mono text-emerald-400';
+        status.textContent = 'Saved: ' + leadId;
+      } catch (err) {
+        status.className = 'text-xs font-mono text-rose-400';
+        status.textContent = 'Not confirmed: ' + err.message;
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -1408,6 +1443,8 @@
     }
 
     function resetDiagnostic() {
+      leadSyncSequence++;
+      document.getElementById('leadSaveStatus').textContent = '';
       currentQuestionIndex = 0;
       selectedAnswers = [null, null, null, null, null];
       shuffledQuestions = [];
